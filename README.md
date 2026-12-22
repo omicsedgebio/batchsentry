@@ -73,12 +73,12 @@ You can also bring your own labels: `--conditions labels.tsv`, a TSV with `run_a
 
 ## Example: Illumina Body Map (PRJEB2445)
 
-<p align="center"><img src="docs/assets/example-prjeb2445.png" alt="BatchSentry results for PRJEB2445: read names give no flowcell (unresolved); fingerprints give a confounded verdict; a heatmap shows three blocks of runs." width="760" /></p>
+<p align="center"><img src="docs/assets/example-prjeb2445-heatmap.svg" alt="Heatmap of 48 runs from PRJEB2445: three dark blocks that match the three run types (50 bp paired-end, 75 bp and 100 bp single-end), from technical fingerprints alone." width="760" /></p>
 
 This 2011 study mixes paired-end (2×50) and single-end (1×75, 1×100) runs. The audit uses library layout as the "condition" because the answer is known in advance: runs with different cycle counts cannot share a sequencing run.
 
 - **From read names: Unresolved.** The names use a pre-2011 Illumina format with no flowcell ID. All 48 runs read `HWI-BRUNOP16X_0001`, which looks like one run but cannot be. BatchSentry does not trust that suffix.
-- **From fingerprints: Confounded.** Paired-end and single-end runs never share an inferred batch, which is correct. The heatmap shows the three run types as three blocks.
+- **From fingerprints: Confounded.** Paired-end and single-end runs never share an inferred batch, which is correct. In the heatmap, the three run types form three blocks, found from technical fingerprints alone.
 - **Honest caveat.** The model splits the runs into 15 batches, which is probably too many. Over-splitting is the main known weakness of the pilot model (see below).
 
 ## How it works
@@ -129,6 +129,8 @@ A pilot, kept small on purpose. 22 public RNA-seq studies (352 runs) whose read 
 | Agreement with true flowcells, 11 multi-flowcell studies (median adjusted Rand index; 1 = perfect, 0 = chance) | **0.46** | 0.00 |
 | Studies recovered perfectly | 4 of 11 | 1 of 11 |
 | Single-flowcell studies wrongly split | 3 of 11 | n/a |
+
+<p align="center"><img src="docs/assets/pilot-recovery.svg" alt="Dot plot: for 11 studies, agreement with true flowcells for the fingerprint model versus the best simple baseline. The model is at least as good in 10 of 11 studies." width="760" /></p>
 
 **In plain terms:** there is a real signal, but the model also splits some runs that belong together, which can raise false alarms. That's why inferred results are labelled experimental. A larger pre-registered study (about 1,000 studies, held-out test set, false-alarm rate as a headline metric) is planned in [`study/PROTOCOL.md`](study/PROTOCOL.md). Details are in [`study/pilot_results.json`](study/pilot_results.json).
 

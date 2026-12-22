@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 478" width="760" height="478" role="img" aria-labelledby="t d">
+<title id="t">Pilot: batch recovery per study, model versus best baseline</title>
+<desc id="d">For 11 public RNA-seq studies with more than one flowcell, adjusted Rand index between inferred and true flowcells. The fingerprint model is at least as good as the best baseline in 10 of 11 studies (worse in PRJNA563855).</desc>
+<rect width="760" height="478" fill="#f7f6f1" rx="10"/>
+<text x="24" y="32" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0f1b2d">How well are hidden flowcells recovered? (pilot, 11 studies)</text>
+<circle cx="190" cy="54" r="6" fill="#33568f"/><text x="202" y="58" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" fill="#33415a">fingerprint model</text>
+<circle cx="340" cy="54" r="6" fill="#a9a496"/><text x="352" y="58" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" fill="#33415a">best of 4 simple baselines</text>
+<line x1="190.0" y1="70" x2="190.0" y2="408" stroke="#d9d5c8" stroke-width="1"/>
+<text x="190.0" y="426" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#56607a">0</text>
+<line x1="322.5" y1="70" x2="322.5" y2="408" stroke="#d9d5c8" stroke-width="1"/>
+<text x="322.5" y="426" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#56607a">0.25</text>
+<line x1="455.0" y1="70" x2="455.0" y2="408" stroke="#d9d5c8" stroke-width="1"/>
+<text x="455.0" y="426" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#56607a">0.5</text>
+<line x1="587.5" y1="70" x2="587.5" y2="408" stroke="#d9d5c8" stroke-width="1"/>
+<text x="587.5" y="426" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#56607a">0.75</text>
+<line x1="720.0" y1="70" x2="720.0" y2="408" stroke="#d9d5c8" stroke-width="1"/>
+<text x="720.0" y="426" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#56607a">1</text>
+<text x="176" y="97.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJEB19983</text>
+<line x1="528.2978723404256" y1="93.0" x2="720.0" y2="93.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="528.2978723404256" cy="93.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="720.0" cy="93.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="127.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA285437</text>
+<circle cx="720.0" cy="123.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="720.0" cy="123.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="157.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA706775</text>
+<line x1="190.0" y1="153.0" x2="720.0" y2="153.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="190.0" cy="153.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="720.0" cy="153.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="187.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA875155</text>
+<line x1="190.0" y1="183.0" x2="720.0" y2="183.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="190.0" cy="183.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="720.0" cy="183.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="217.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA267702</text>
+<line x1="190.0" y1="213.0" x2="563.1202024663651" y2="213.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="190.0" cy="213.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="563.1202024663651" cy="213.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="247.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA268095</text>
+<line x1="190.0" y1="243.0" x2="431.64305537040855" y2="243.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="190.0" cy="243.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="431.64305537040855" cy="243.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="277.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA563855</text>
+<line x1="340.1954397394137" y1="273.0" x2="570.5128205128206" y2="273.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="570.5128205128206" cy="273.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="340.1954397394137" cy="273.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="307.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA912661</text>
+<circle cx="284.3586032205536" cy="303.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="284.3586032205536" cy="303.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="337.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJDB10613</text>
+<circle cx="190.0" cy="333.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="190.0" cy="333.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="367.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA718288</text>
+<circle cx="190.0" cy="363.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="190.0" cy="363.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="176" y="397.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#33415a">PRJNA772776</text>
+<circle cx="190.0" cy="393.0" r="6" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="190.0" cy="393.0" r="6" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="455.0" y="446" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" fill="#33415a">Adjusted Rand index vs true flowcells (1 = perfect, 0 = chance)</text>
+<text x="24" y="466" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#56607a">Leave-one-study-out. Best baseline chosen per study after the fact (favours the baselines). A lone blue dot = baseline scored the same.</text>
+</svg>
