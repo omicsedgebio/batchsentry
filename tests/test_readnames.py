@@ -45,3 +45,40 @@ def test_stripped_or_unknown_names_are_unresolved(header):
 def test_bad_level_raises():
     with pytest.raises(ValueError):
         parse_read_name("@A:1:FC:1:1:1:1").batch_key("tile")
+
+
+def test_ont_minknow_header():
+    h = (
+        "@ERR9.1 3f2c1b2a-1111-2222-3333-444455556666 runid=a1b2c3d4e5f6 read=12 ch=301 "
+        "start_time=2021-05-01T10:00:00Z flow_cell_id=FAP12345 protocol_group_id=x sample_id=y "
+        "basecall_model_version_id=dna_r9.4.1_450bps_hac"
+    )
+    o = parse_read_name(h)
+    assert (o.scheme, o.run, o.flowcell, o.basecall_model) == (
+        "ont",
+        "a1b2c3d4e5f6",
+        "FAP12345",
+        "dna_r9.4.1_450bps_hac",
+    )
+    assert o.batch_key("run") == "fc:FAP12345"
+    assert o.batch_key("lane") is None
+    assert o.batch_key("basecaller") == "model:dna_r9.4.1_450bps_hac"
+
+
+def test_ont_runid_only_is_a_run_batch():
+    o = parse_read_name("@3f2c1b2a-1111-2222-3333-444455556666 runid=deadbeef01 read=1 ch=5")
+    assert o.batch_key("run") == "run:deadbeef01" and o.batch_key("basecaller") is None
+
+
+def test_dorado_read_group_tag():
+    h = "@3f2c1b2a-1111-2222-3333-444455556666 st:Z:2024-01-01T00:00:00Z RG:Z:0123456789abcdef0123_dna_r10.4.1_e8.2_400bps_sup@v4.3.0"
+    o = parse_read_name(h)
+    assert o.run == "0123456789abcdef0123" and o.basecall_model == "dna_r10.4.1_e8.2_400bps_sup@v4.3.0"
+
+
+def test_bare_ont_uuid_is_unresolved():
+    assert not parse_read_name("@ERR9.1 3f2c1b2a-1111-2222-3333-444455556666").resolved
+
+
+def test_basecaller_level_none_for_illumina():
+    assert parse_read_name("@A1:1:FC1:1:1101:1:1").batch_key("basecaller") is None

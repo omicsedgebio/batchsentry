@@ -1,4 +1,4 @@
-"""Parse sequencing read names into their physical origin (instrument, run, flowcell, lane).
+"""Parse sequencing read names into their physical origin (instrument, run, flowcell, lane, basecaller).
 
 Why this module exists: the original read name is the only place most public
 runs record which flowcell and lane a read came from. Archives keep it
@@ -29,6 +29,12 @@ _ILLUMINA_OLD = re.compile(
 # MGI / BGI DNBSEQ: FLOWCELL L LANE C COL R ROW ... e.g. V300012345L1C001R0010000001/1
 _MGI = re.compile(r"^(?P<flowcell>[A-Z]{1,2}\d{6,12})L(?P<lane>\d)C\d{3}R\d{3}\d+(?:/[12])?$")
 
+# Oxford Nanopore. MinKNOW/Guppy headers carry key=value pairs
+# ("runid=... flow_cell_id=FAP12345 basecall_model_version_id=dna_r9.4.1_450bps_hac");
+# Dorado FASTQ carries SAM-style tags, where the read group is "<runid>_<model>[_<barcode>]".
+_ONT_KV = re.compile(r"\b(runid|flow_cell_id|basecall_model_version_id|model_version_id)=(\S+)")
+_DORADO_RG = re.compile(r"\bRG:Z:(?P<runid>[0-9a-f]{16,64})_(?P<model>\S+)")
+
 # Archive-assigned prefixes that come before the original name.
 _ARCHIVE_PREFIX = re.compile(r"^[SED]RR\d+(?:\.\d+)+$")
 
@@ -37,12 +43,13 @@ _ARCHIVE_PREFIX = re.compile(r"^[SED]RR\d+(?:\.\d+)+$")
 class ReadOrigin:
     """Where a read was physically sequenced. ``None`` means unknown, never 'absent'."""
 
-    scheme: str  # casava18 | illumina_old | mgi | unresolved
+    scheme: str  # casava18 | illumina_old | mgi | ont | unresolved
     instrument: str | None = None
     run: str | None = None
     flowcell: str | None = None
     lane: str | None = None
     tile: str | None = None
+    basecall_model: str | None = None
 
     @property
     def resolved(self) -> bool:
@@ -51,12 +58,22 @@ class ReadOrigin:
     def batch_key(self, level: str = "run") -> str | None:
         """Batch identifier at a chosen level.
 
-        ``run``: one sequencing run, identified by its flowcell ID.
-        ``lane``: run plus lane, a finer batch.
+        ``run``: one sequencing run. Illumina/MGI: the flowcell ID. Nanopore: the
+        flowcell ID, or else the MinKNOW run ID (unique per run).
+        ``lane``: run plus lane (Illumina/MGI only).
+        ``basecaller``: the basecalling model (nanopore only), for version-drift checks.
         Returns ``None`` if the name lacks what that level needs.
         """
-        if level not in {"run", "lane"}:
+        if level not in {"run", "lane", "basecaller"}:
             raise ValueError(f"unknown batch level: {level!r}")
+        if level == "basecaller":
+            return f"model:{self.basecall_model}" if self.basecall_model else None
+        if self.scheme == "ont":
+            if level == "lane":
+                return None
+            if self.flowcell:
+                return f"fc:{self.flowcell}"
+            return f"run:{self.run}" if self.run else None
         if not self.flowcell:
             # Pre-Casava-1.8 names carry INSTRUMENT_NNNN, but NNNN is not a reliable run
             # counter: in PRJEB2445 (Illumina Body Map) 1x75, 1x100 and 2x50 runs, which
@@ -84,8 +101,25 @@ def _candidate_names(header: str) -> list[str]:
     return tokens[:1]
 
 
+def _parse_ont(header: str) -> ReadOrigin | None:
+    kv = dict(_ONT_KV.findall(header))
+    run = kv.get("runid")
+    flowcell = kv.get("flow_cell_id")
+    model = kv.get("basecall_model_version_id") or kv.get("model_version_id")
+    m = _DORADO_RG.search(header)
+    if m:
+        run = run or m["runid"]
+        model = model or m["model"]
+    if not (run or flowcell or model):
+        return None
+    return ReadOrigin("ont", None, run, flowcell, None, None, model)
+
+
 def parse_read_name(header: str) -> ReadOrigin:
     """Parse one FASTQ header line. Unknown formats return ``UNRESOLVED``."""
+    ont = _parse_ont(header)
+    if ont is not None:
+        return ont
     for name in _candidate_names(header):
         m = _CASAVA18.match(name)
         if m:

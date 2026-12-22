@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--condition-field", help="metadata field holding the condition (see 'fields')")
     g.add_argument("--conditions", help="TSV with run_accession and condition columns")
     a.add_argument("--condition-regex", help="regex applied to the field; group 1 is the label")
-    a.add_argument("--level", choices=["run", "lane"], default="run")
+    a.add_argument("--level", choices=["run", "lane", "basecaller"], default="run")
     a.add_argument("--head-bytes", type=int, default=65536)
     a.add_argument("--max-runs", type=int, default=200)
     a.add_argument("--model", help="pair-model JSON (default: bundled model)")

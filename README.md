@@ -142,6 +142,12 @@ A pilot, kept small on purpose. 22 public RNA-seq studies (352 runs) whose read 
 - **Not validated.** The fingerprint model is a pilot. Use inferred results as leads to check, not findings.
 - Not for clinical use.
 
+## Nanopore data
+
+Nanopore studies can be confounded in the same way: one condition run on one flowcell, or basecalled with a different model version than the other. MinKNOW and Dorado write the run ID, flowcell ID and basecaller model into each read name, and BatchSentry reads these when they are present (`--level run` or `--level basecaller`).
+
+In practice the archive usually removes them. In a check of 36 public nanopore studies on ENA (one run each, 2018–2025, 22 December 2026), 35 had read names reduced to a bare read UUID, and the remaining one kept the run ID only. So for most public nanopore data the batch cannot be read from the archive copy, and this edition does not claim to recover it. Nanopore support in the browser tool and a nanopore fingerprint model are not planned until a source of run metadata is found.
+
 ## Repository layout
 
 | Path | What |
