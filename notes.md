@@ -1,5 +1,5 @@
 # OmicsSeqProvenance — running log
-Status: in progress (v0.1 dev; pilot running)
+Status: waiting for approval (GitHub repo/push)
 Started: 2026-12-22 · Last updated: 2026-12-22
 
 ## Goal
@@ -11,8 +11,10 @@ Tool + study: is condition confounded with sequencing batch in public studies, a
 - 2026-12-22: Pilot discovery (study/pilot_discover.py, seed 20261222, 40 random 7-day windows 2014–2022): 22/60 studies (37%) keep flowcell IDs in read names (PRJNA 18/55, PRJEB 3/3, PRJDB 1/2). One probe run per study.
 - 2026-12-22: Hard byte cap on range reads (CLI and browser).
 
+- 2026-12-22: Pilot done: LOSO 22 studies/352 runs, pair AUC 0.84, median ARI 0.46 vs 0.00 baseline; 3/11 single-flowcell over-split. Cannot-link read-length constraint added. Commit 115a89e.
+
 ## Next step
-Finish pilot (study/pilot_fingerprints.py -> study/pilot_evaluate.py); record numbers here and in README.
+Owner approves creating omicsedgebio/seqprovenance and pushing main; then freeze study/PROTOCOL.md (approval) and run the main study in Actions.
 
 ## Decisions
 - MIT licence, matching Atlas/OmicsLens (Claude, routine; open core leaves room for hosted paid audits later).
