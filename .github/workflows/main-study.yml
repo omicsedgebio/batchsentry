@@ -1,0 +1,85 @@
+name: main-study
+# Pre-registered main study (study/PROTOCOL.md v1.0). Manual trigger only.
+# Reads at most 64 KB per run from ENA; stores parsed batches, conditions,
+# verdicts and fingerprints as workflow artifacts. Never stores reads.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (a few studies) or full"
+        type: choice
+        options: [dry-run, full]
+        default: dry-run
+permissions:
+  contents: read
+concurrency:
+  group: main-study
+  cancel-in-progress: false
+env:
+  DRY: ${{ inputs.mode == 'dry-run' && '--dry-run' || '' }}
+jobs:
+  frame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      shards: ${{ steps.shards.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - run: python study/main/frame.py --out out $DRY
+      - id: shards
+        run: echo "list=$(python -c "import csv,json; print(json.dumps(sorted({int(r['shard']) for r in csv.DictReader(open('out/frame.tsv'), delimiter='\t')})))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame
+          path: out/frame.tsv
+  audit:
+    needs: frame
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        shard: ${{ fromJSON(needs.frame.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: frame
+          path: out
+      - run: python study/main/audit_shard.py --frame out/frame.tsv --shard ${{ matrix.shard }} --out shards --deadline-min 320 $DRY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shards/
+          if-no-files-found: warn
+  aggregate:
+    needs: [frame, audit]
+    if: always() && needs.frame.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+      - run: python study/main/aggregate.py --shards shards --out results $DRY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/

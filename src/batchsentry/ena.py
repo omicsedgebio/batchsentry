@@ -21,6 +21,7 @@ RUN_FIELDS = [
     "instrument_model",
     "library_layout",
     "library_strategy",
+    "library_source",
     "read_count",
     "first_public",
     "fastq_ftp",
@@ -53,6 +54,16 @@ def run_metadata(accession: str, limit: int = 0) -> list[dict[str, str]]:
     text = _get(f"{PORTAL}?{q}").decode("utf-8")
     rows = list(csv.DictReader(io.StringIO(text), delimiter="\t"))
     return sorted(rows, key=lambda r: r["run_accession"])
+
+
+BIOSAMPLES = "https://www.ebi.ac.uk/biosamples/samples/"
+
+
+def biosample(accession: str) -> dict:
+    """One BioSamples record (JSON). Raises on network failure after retries."""
+    import json
+
+    return json.loads(_get(BIOSAMPLES + urllib.parse.quote(accession), headers={"Accept": "application/json"}))
 
 
 def first_fastq_url(row: dict[str, str]) -> str | None:

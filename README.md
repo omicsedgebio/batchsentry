@@ -180,7 +180,8 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 ## Roadmap
 
 - [x] v0.1: CLI, browser tool, pilot model, pilot evaluation
-- [ ] Freeze the study protocol, then run the repository-scale study in GitHub Actions
+- [x] Freeze the study protocol ([`study/PROTOCOL.md`](study/PROTOCOL.md) v1.0, 22 Dec 2026)
+- [ ] Main study: about 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); in progress
 - [ ] Preprint, with a versioned release and Zenodo DOI
 - [ ] Condition labels from BioSamples attributes
 - [ ] Batch-aware recommendations for archives and submitters
