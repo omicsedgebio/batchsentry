@@ -1,0 +1,9 @@
+{
+  "title": "SeqProvenance: sequencing-batch provenance and confounding audit for public sequencing studies",
+  "upload_type": "software",
+  "description": "Recovers which flowcell each run of a public sequencing study came from (original read names; experimental fingerprint-based inference when names were stripped) and checks whether biological conditions are separable from sequencing batch.",
+  "creators": [{ "name": "Pathak, Priyansh", "affiliation": "OmicsEdgeBio" }],
+  "license": "MIT",
+  "keywords": ["batch effects", "study design", "confounding", "sequencing provenance", "ENA", "SRA"],
+  "access_right": "open"
+}

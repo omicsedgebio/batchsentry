@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SeqProvenance: sequencing-batch provenance and confounding audit for public sequencing studies"
+type: software
+authors:
+  - family-names: Pathak
+    given-names: Priyansh
+    affiliation: OmicsEdgeBio
+license: MIT
+version: 0.1.0.dev0
+keywords:
+  - batch effects
+  - study design
+  - confounding
+  - sequencing provenance
+  - public data reuse
+  - ENA
+  - SRA

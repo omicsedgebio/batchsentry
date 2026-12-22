@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seqprovenance"
+dynamic = ["version"]
+description = "Sequencing-batch provenance and confounding audit for public sequencing studies"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Priyansh Pathak", email = "connect@omicsedge.bio" }]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+train = ["scikit-learn>=1.4"]
+dev = ["pytest>=8", "ruff>=0.5", "scikit-learn>=1.4"]
+
+[project.scripts]
+seqprovenance = "seqprovenance.cli:main"
+
+[project.urls]
+Homepage = "https://www.omicsedge.bio"
+
+[tool.setuptools.dynamic]
+version = { attr = "seqprovenance.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+seqprovenance = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: live ENA tests (opt-in: pytest -m network)"]
+addopts = "-m 'not network'"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
