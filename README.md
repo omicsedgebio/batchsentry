@@ -186,6 +186,11 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 - [ ] Condition labels from BioSamples attributes
 - [ ] Batch-aware recommendations for archives and submitters
 
+## Contributors
+
+- Priyansh Pathak, [OmicsEdge](https://www.omicsedge.bio): concept, scientific direction
+- Claude (Anthropic): engineering and analysis assistance
+
 ## Citation
 
 A DOI will be added with the first release. Until then, cite the repository; metadata is in [`CITATION.cff`](CITATION.cff).
