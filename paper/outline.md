@@ -17,6 +17,5 @@
 3. **Discussion.** What a BALANCED verdict does not mean; recommendations for archives (keep read names, or record flowcell/lane as run attributes) and for submitters.
 4. **Methods.** Protocol (study/PROTOCOL.md), statistics, code and data availability.
 
-## Disclosure
-- Check the venue's AI-assistance disclosure policy before submission and tell the owner what it requires.
-- PHSA outside-activity disclosure must happen before the preprint is posted (decided 2026-12-22 for S1; the same rule applies here).
+## Submission checks
+- Check the venue's policies (data availability, software citation, AI-assistance disclosure) before submission.

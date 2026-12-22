@@ -27,4 +27,3 @@ All files in this repo.
 
 ## Blockers / open questions
 - GitHub repo creation, push, Actions, Zenodo: need owner approval.
-- PHSA outside-activity disclosure before the preprint.

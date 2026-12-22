@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" role="img" aria-labelledby="t d">
+<title id="t">Confounded versus balanced sequencing designs</title>
+<desc id="d">Left: all treated samples go to flowcell A and all controls to flowcell B, so treatment and flowcell cannot be separated. Right: treated and control samples are spread across both flowcells, so they can.</desc>
+<style>
+.t{font:600 17px Georgia,'Source Serif 4',serif;fill:#0f1b2d;text-anchor:middle}
+.s{font:500 11px ui-monospace,Menlo,monospace;fill:#56607a;letter-spacing:.06em;text-transform:uppercase}
+.v{font:600 14px -apple-system,'Segoe UI',Roboto,sans-serif;text-anchor:middle}
+.fc{fill:#efede5;stroke:#a9a496}
+.ghost{fill:none;stroke:#d9d5c8;stroke-dasharray:3 3}
+@keyframes ad0{0%,8%{transform:translate(-186px,-24px)}26%,100%{transform:translate(0,0)}}.ad0{animation:ad0 9s ease-in-out infinite}@keyframes ad1{0%,13%{transform:translate(-226px,10px)}31%,100%{transform:translate(0,0)}}.ad1{animation:ad1 9s ease-in-out infinite}@keyframes ad2{0%,18%{transform:translate(-266px,44px)}36%,100%{transform:translate(0,0)}}.ad2{animation:ad2 9s ease-in-out infinite}@keyframes ad3{0%,23%{transform:translate(-186px,-32px)}41%,100%{transform:translate(0,0)}}.ad3{animation:ad3 9s ease-in-out infinite}@keyframes ad4{0%,28%{transform:translate(-226px,2px)}46%,100%{transform:translate(0,0)}}.ad4{animation:ad4 9s ease-in-out infinite}@keyframes ad5{0%,33%{transform:translate(-266px,36px)}51%,100%{transform:translate(0,0)}}.ad5{animation:ad5 9s ease-in-out infinite}@keyframes av{0%,62%{opacity:0}70%,100%{opacity:1}}.av{animation:av 9s infinite}@keyframes bd0{0%,8%{transform:translate(-186px,-24px)}26%,100%{transform:translate(0,0)}}.bd0{animation:bd0 9s ease-in-out infinite}@keyframes bd1{0%,13%{transform:translate(-226px,78px)}31%,100%{transform:translate(0,0)}}.bd1{animation:bd1 9s ease-in-out infinite}@keyframes bd2{0%,18%{transform:translate(-266px,10px)}36%,100%{transform:translate(0,0)}}.bd2{animation:bd2 9s ease-in-out infinite}@keyframes bd3{0%,23%{transform:translate(-186px,2px)}41%,100%{transform:translate(0,0)}}.bd3{animation:bd3 9s ease-in-out infinite}@keyframes bd4{0%,28%{transform:translate(-226px,-66px)}46%,100%{transform:translate(0,0)}}.bd4{animation:bd4 9s ease-in-out infinite}@keyframes bd5{0%,33%{transform:translate(-266px,36px)}51%,100%{transform:translate(0,0)}}.bd5{animation:bd5 9s ease-in-out infinite}@keyframes bv{0%,62%{opacity:0}70%,100%{opacity:1}}.bv{animation:bv 9s infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="780" height="340" fill="#f7f6f1" rx="10"/>
+<line x1="390" y1="20" x2="390" y2="320" stroke="#d9d5c8"/>
+<text x="180" y="34" class="t">Confounded design</text>
+<text x="46" y="66" class="s" text-anchor="middle">samples</text>
+<rect x="200" y="78" width="146" height="68" rx="8" class="fc"/>
+<text x="273" y="71" class="s" text-anchor="middle">Flowcell A</text>
+<rect x="200" y="188" width="146" height="68" rx="8" class="fc"/>
+<text x="273" y="181" class="s" text-anchor="middle">Flowcell B</text>
+<circle cx="46" cy="88" r="10" class="ghost"/>
+<circle cx="46" cy="122" r="10" class="ghost"/>
+<circle cx="46" cy="156" r="10" class="ghost"/>
+<circle cx="46" cy="190" r="10" class="ghost"/>
+<circle cx="46" cy="224" r="10" class="ghost"/>
+<circle cx="46" cy="258" r="10" class="ghost"/>
+<circle cx="232" cy="112" r="10" fill="#33568f" class="ad0"/>
+<circle cx="272" cy="112" r="10" fill="#33568f" class="ad1"/>
+<circle cx="312" cy="112" r="10" fill="#33568f" class="ad2"/>
+<circle cx="232" cy="222" r="10" fill="#b0501c" class="ad3"/>
+<circle cx="272" cy="222" r="10" fill="#b0501c" class="ad4"/>
+<circle cx="312" cy="222" r="10" fill="#b0501c" class="ad5"/>
+<text x="180" y="300" class="v av" fill="#b0501c">Treatment = flowcell. Not separable.</text>
+<text x="580" y="34" class="t">Balanced design</text>
+<text x="446" y="66" class="s" text-anchor="middle">samples</text>
+<rect x="600" y="78" width="146" height="68" rx="8" class="fc"/>
+<text x="673" y="71" class="s" text-anchor="middle">Flowcell A</text>
+<rect x="600" y="188" width="146" height="68" rx="8" class="fc"/>
+<text x="673" y="181" class="s" text-anchor="middle">Flowcell B</text>
+<circle cx="446" cy="88" r="10" class="ghost"/>
+<circle cx="446" cy="122" r="10" class="ghost"/>
+<circle cx="446" cy="156" r="10" class="ghost"/>
+<circle cx="446" cy="190" r="10" class="ghost"/>
+<circle cx="446" cy="224" r="10" class="ghost"/>
+<circle cx="446" cy="258" r="10" class="ghost"/>
+<circle cx="632" cy="112" r="10" fill="#33568f" class="bd0"/>
+<circle cx="672" cy="112" r="10" fill="#b0501c" class="bd1"/>
+<circle cx="712" cy="112" r="10" fill="#33568f" class="bd2"/>
+<circle cx="632" cy="222" r="10" fill="#b0501c" class="bd3"/>
+<circle cx="672" cy="222" r="10" fill="#33568f" class="bd4"/>
+<circle cx="712" cy="222" r="10" fill="#b0501c" class="bd5"/>
+<text x="580" y="300" class="v bv" fill="#0a6b67">Both conditions on both flowcells. Separable.</text>
+<g font-family="-apple-system,'Segoe UI',Roboto,sans-serif" font-size="12" fill="#33415a">
+<circle cx="300" cy="326" r="6" fill="#33568f"/><text x="311" y="330">treated</text>
+<circle cx="400" cy="326" r="6" fill="#b0501c"/><text x="411" y="330">control</text>
+</g>
+</svg>

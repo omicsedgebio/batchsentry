@@ -1,0 +1,20 @@
+{
+  "name": "batchsentry-web",
+  "private": true,
+  "type": "module",
+  "description": "Browser edition of BatchSentry (served from ../docs by GitHub Pages)",
+  "scripts": {
+    "golden": "../.venv/bin/python ../scripts/make_golden.py > test/golden.json",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/main.ts --bundle --format=esm --target=es2022 --minify --sourcemap --outfile=../docs/app.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3"
+  }
+}
