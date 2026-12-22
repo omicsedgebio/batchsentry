@@ -1,0 +1,287 @@
+{
+  "summary": {
+    "n_studies": 22,
+    "n_runs": 352,
+    "n_studies_multi_flowcell": 11,
+    "pair_roc_auc": 0.84447144852905,
+    "pair_average_precision": 0.8688858214549108,
+    "pair_positive_rate": 0.5931358169551189,
+    "ari_multi_flowcell": {
+      "ari_model": {
+        "median": 0.4559302931517142,
+        "mean": 0.5110321270663364
+      },
+      "ari_all_one_batch": {
+        "median": 0.0,
+        "mean": 0.0
+      },
+      "ari_each_run_own_batch": {
+        "median": 0.0,
+        "mean": 0.0
+      },
+      "ari_instrument_model": {
+        "median": 0.0,
+        "mean": 0.05802707930367505
+      },
+      "ari_read_length": {
+        "median": 0.0,
+        "mean": 0.20761776842853522
+      }
+    }
+  },
+  "per_study": [
+    {
+      "study": "PRJDB10613",
+      "n_runs": 15,
+      "n_flowcells": 2,
+      "ari_model": 0.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.0
+    },
+    {
+      "study": "PRJEB19983",
+      "n_runs": 18,
+      "n_flowcells": 5,
+      "ari_model": 1.0,
+      "n_inferred_batches": 5,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.6382978723404256,
+      "ari_read_length": 0.3878116343490305
+    },
+    {
+      "study": "PRJEB28777",
+      "n_runs": 24,
+      "n_flowcells": 1,
+      "ari_model": 1.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJEB41624",
+      "n_runs": 9,
+      "n_flowcells": 1,
+      "ari_model": 1.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA266895",
+      "n_runs": 8,
+      "n_flowcells": 1,
+      "ari_model": 0.0,
+      "n_inferred_batches": 3,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 0.0
+    },
+    {
+      "study": "PRJNA267702",
+      "n_runs": 30,
+      "n_flowcells": 3,
+      "ari_model": 0.7040003820120095,
+      "n_inferred_batches": 7,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.0
+    },
+    {
+      "study": "PRJNA268095",
+      "n_runs": 41,
+      "n_flowcells": 3,
+      "ari_model": 0.4559302931517142,
+      "n_inferred_batches": 7,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.0
+    },
+    {
+      "study": "PRJNA285437",
+      "n_runs": 20,
+      "n_flowcells": 2,
+      "ari_model": 1.0,
+      "n_inferred_batches": 2,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA322734",
+      "n_runs": 12,
+      "n_flowcells": 1,
+      "ari_model": 1.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA323947",
+      "n_runs": 8,
+      "n_flowcells": 1,
+      "ari_model": 1.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA400081",
+      "n_runs": 10,
+      "n_flowcells": 1,
+      "ari_model": 0.0,
+      "n_inferred_batches": 2,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA563855",
+      "n_runs": 12,
+      "n_flowcells": 3,
+      "ari_model": 0.28338762214983715,
+      "n_inferred_batches": 4,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.717948717948718
+    },
+    {
+      "study": "PRJNA706775",
+      "n_runs": 8,
+      "n_flowcells": 2,
+      "ari_model": 1.0,
+      "n_inferred_batches": 2,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.0
+    },
+    {
+      "study": "PRJNA718288",
+      "n_runs": 21,
+      "n_flowcells": 2,
+      "ari_model": 0.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.0
+    },
+    {
+      "study": "PRJNA772776",
+      "n_runs": 8,
+      "n_flowcells": 2,
+      "ari_model": 0.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.0
+    },
+    {
+      "study": "PRJNA791383",
+      "n_runs": 12,
+      "n_flowcells": 1,
+      "ari_model": 1.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA800046",
+      "n_runs": 9,
+      "n_flowcells": 1,
+      "ari_model": 1.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA809197",
+      "n_runs": 18,
+      "n_flowcells": 1,
+      "ari_model": 1.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA826463",
+      "n_runs": 24,
+      "n_flowcells": 1,
+      "ari_model": 1.0,
+      "n_inferred_batches": 1,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA837985",
+      "n_runs": 8,
+      "n_flowcells": 1,
+      "ari_model": 0.0,
+      "n_inferred_batches": 3,
+      "ari_all_one_batch": 1.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 1.0,
+      "ari_read_length": 1.0
+    },
+    {
+      "study": "PRJNA875155",
+      "n_runs": 15,
+      "n_flowcells": 3,
+      "ari_model": 1.0,
+      "n_inferred_batches": 3,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.0
+    },
+    {
+      "study": "PRJNA912661",
+      "n_runs": 22,
+      "n_flowcells": 6,
+      "ari_model": 0.17803510041613896,
+      "n_inferred_batches": 2,
+      "ari_all_one_batch": 0.0,
+      "ari_each_run_own_batch": 0.0,
+      "ari_instrument_model": 0.0,
+      "ari_read_length": 0.17803510041613896
+    }
+  ],
+  "coefficients": {
+    "quality_profile_dist": -2.1090782,
+    "low_quality_profile_dist": 1.62340502,
+    "n_profile_dist": -0.82834753,
+    "composition_dist": -1.59486207,
+    "read_length_differs": -1.44656416,
+    "distinct_quality_diff": 1.02551084,
+    "poly_g_diff": 0.00604714,
+    "phred_offset_differs": 0.0,
+    "instrument_model_differs": -0.55793276
+  }
+}

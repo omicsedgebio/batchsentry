@@ -144,11 +144,32 @@ def cluster_runs(prob: np.ndarray, threshold: float = 0.5) -> list[int]:
     return labels
 
 
+UNTRIMMED_FRACTION = 0.95
+
+
+def cannot_link(a: Fingerprint, b: Fingerprint) -> bool:
+    """Physical constraint: one Illumina run has one cycle count.
+
+    If both runs look untrimmed (almost all reads at the modal length) and their
+    modal lengths differ, they cannot come from the same sequencing run. The pilot
+    model alone under-weighted this (PRJEB2445: 2x50 and 1x100 runs merged).
+    Trimmed runs are exempt because trimming breaks the rule.
+    """
+    return (
+        a.read_length_mode != b.read_length_mode
+        and a.read_length_mode_fraction >= UNTRIMMED_FRACTION
+        and b.read_length_mode_fraction >= UNTRIMMED_FRACTION
+    )
+
+
 def pairwise_probability(model: PairModel, fps: list[Fingerprint], instrument_models: list[str | None]) -> np.ndarray:
     n = len(fps)
     P = np.eye(n)
     for i in range(n):
         for j in range(i + 1, n):
+            if cannot_link(fps[i], fps[j]):
+                P[i, j] = P[j, i] = 0.0
+                continue
             f = pair_features(fps[i], fps[j], instrument_models[i], instrument_models[j])
             P[i, j] = P[j, i] = float(model.predict_proba(np.array(f))[0])
     return P

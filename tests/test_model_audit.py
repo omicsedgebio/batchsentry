@@ -85,3 +85,17 @@ def test_suggest_condition_fields():
     rows = [{"sample_title": t, "sample_alias": f"s{i}"} for i, t in enumerate(["a", "a", "b", "b"])]
     s = suggest_condition_fields(rows)
     assert [x["field"] for x in s] == ["sample_title"]
+
+
+def test_cannot_link_only_for_untrimmed_runs():
+    from seqprovenance.fastq import records_from_gzip_prefix
+    from seqprovenance.fingerprint import compute_fingerprint
+    from seqprovenance.model import cannot_link
+
+    a = compute_fingerprint(records_from_gzip_prefix(make_fastq(100, lambda i: f"a{i}", length=50)))
+    b = compute_fingerprint(records_from_gzip_prefix(make_fastq(100, lambda i: f"b{i}", length=75)))
+    assert cannot_link(a, b)
+    from dataclasses import replace
+
+    assert not cannot_link(a, replace(b, read_length_mode_fraction=0.6))  # trimmed: exempt
+    assert not cannot_link(a, a)

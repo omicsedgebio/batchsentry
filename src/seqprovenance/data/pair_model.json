@@ -1,0 +1,78 @@
+{
+  "format": "seqprovenance-pair-model/1",
+  "features": [
+    "quality_profile_dist",
+    "low_quality_profile_dist",
+    "n_profile_dist",
+    "composition_dist",
+    "read_length_differs",
+    "distinct_quality_diff",
+    "poly_g_diff",
+    "phred_offset_differs",
+    "instrument_model_differs"
+  ],
+  "mean": [
+    0.50235838,
+    0.46036852,
+    0.47705697,
+    1.53011101,
+    0.07685538,
+    0.35384888,
+    0.04621728,
+    0.0,
+    0.02376063
+  ],
+  "scale": [
+    0.52015432,
+    0.645076,
+    0.64311087,
+    0.47417933,
+    0.26636185,
+    0.77030381,
+    0.11331015,
+    1.0,
+    0.15230255
+  ],
+  "coef": [
+    -2.1090782,
+    1.62340502,
+    -0.82834753,
+    -1.59486207,
+    -1.44656416,
+    1.02551084,
+    0.00604714,
+    0.0,
+    -0.55793276
+  ],
+  "intercept": 0.20386553,
+  "meta": {
+    "status": "pilot",
+    "note": "Pilot model; trained on a small convenience sample. Not validated. See study/pilot_results.json.",
+    "trained_on_studies": [
+      "PRJDB10613",
+      "PRJEB19983",
+      "PRJEB28777",
+      "PRJEB41624",
+      "PRJNA266895",
+      "PRJNA267702",
+      "PRJNA268095",
+      "PRJNA285437",
+      "PRJNA322734",
+      "PRJNA323947",
+      "PRJNA400081",
+      "PRJNA563855",
+      "PRJNA706775",
+      "PRJNA718288",
+      "PRJNA772776",
+      "PRJNA791383",
+      "PRJNA800046",
+      "PRJNA809197",
+      "PRJNA826463",
+      "PRJNA837985",
+      "PRJNA875155",
+      "PRJNA912661"
+    ],
+    "n_pairs": 3409,
+    "seed": 20261222
+  }
+}

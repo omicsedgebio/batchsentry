@@ -1,7 +1,7 @@
 # Study protocol: sequencing-batch confounding in public RNA-seq, and recovery of stripped batch information
 
 Status: **DRAFT v0.1**, not frozen. Freezing needs owner approval; after freezing, changes go in a dated amendment section and never overwrite.
-Pilot results (study/pilot_results.json) informed only the sample-size and feature choices below. Pilot studies are excluded from the test set.
+Pilot results (study/pilot_results.json, 22 studies; see README) informed only the sample-size and feature choices below. Pilot studies are excluded from the test set.
 
 ## Questions
 - **Q1 (prevalence).** In public bulk RNA-seq studies whose read names keep flowcell IDs, what fraction have conditions that cannot be separated from sequencing run (CONFOUNDED), and what fraction are UNBALANCED?
@@ -32,6 +32,7 @@ Pilot results (study/pilot_results.json) informed only the sample-size and featu
 - Q1: proportions with Wilson 95% CIs, overall and by release year and instrument family.
 - Q2: retention proportions with Wilson 95% CIs by archive and year.
 - Q3: per-study ARI (median, IQR), pooled pair ROC AUC and average precision, and calibration (reliability curve) on the test set.
+- Q3 safety outcome (added after the pilot, before freezing): the **false-split rate**, the share of single-flowcell test studies split into ≥ 2 inferred batches, and the resulting **false-CONFOUNDED rate** when inferred batches are combined with the study's real conditions. Pilot: 3/11 single-flowcell studies split.
 
 ## Known limitations (stated in the paper)
 - Read heads cover the first tile(s) of the first lane only.

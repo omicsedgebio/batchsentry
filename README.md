@@ -51,8 +51,19 @@ The same logic runs in the browser on omicsedge.bio (Sequencing Provenance Audit
 | `models/` | Model files (pilot only, for now) |
 | `paper/` | Manuscript outline |
 
-## Pilot (small, not a result)
-See `study/pilot_results.json` and the section below once filled.
+## Pilot (small; sizes the effect, does not establish it)
+22 public RNA-seq studies (352 runs) whose ENA read names keep flowcell IDs, sampled at random (seed 20261222) from 60 probed studies. Names were hidden from the model; evaluation was leave-one-study-out. Files: `study/pilot_results.json`, `study/pilot_candidates.tsv`.
+
+| Measure | Fingerprint model | Best model-free baseline |
+|---|---|---|
+| Studies keeping flowcell IDs in read names | 22 / 60 probed (37%) | |
+| Same-flowcell pair ROC AUC | 0.84 (positive rate 0.59) | n/a |
+| Per-study ARI, 11 multi-flowcell studies (median / mean) | 0.46 / 0.51 | 0.00 / 0.21 (read length) |
+| Perfect recovery (ARI = 1) | 4 / 11 | 1 / 11 |
+| All runs wrongly merged into one batch | 3 / 11 | n/a |
+| Single-flowcell studies wrongly split | 3 / 11 | n/a |
+
+Takeaways: there is real signal, but the model also over-splits. Inferred batches can raise false CONFOUNDED alarms, so they are labelled experimental everywhere. The main study (`study/PROTOCOL.md`) pre-specifies the false-split rate as an outcome.
 
 ## Limitations
 - FASTQ heads usually come from the first tile(s) of the first lane. A run spanning several flowcells is summarised by the majority flowcell in its head.
