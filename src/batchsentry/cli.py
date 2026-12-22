@@ -1,4 +1,4 @@
-"""Command line: ``seqprovenance audit <accession>`` and ``seqprovenance fields <accession>``."""
+"""Command line: ``batchsentry audit <accession>`` and ``batchsentry fields <accession>``."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .model import PairModel
 
 
 def _bundled_model() -> PairModel | None:
-    ref = resources.files("seqprovenance") / "data" / "pair_model.json"
+    ref = resources.files("batchsentry") / "data" / "pair_model.json"
     return PairModel.from_json(json.loads(ref.read_text())) if ref.is_file() else None
 
 
@@ -44,7 +44,7 @@ def _summary(report: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="seqprovenance", description=__doc__)
+    p = argparse.ArgumentParser(prog="batchsentry", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
 
     f = sub.add_parser("fields", help="suggest metadata fields that could hold the condition")

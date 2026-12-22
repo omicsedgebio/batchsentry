@@ -3,9 +3,9 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "seqprovenance"
+name = "batchsentry"
 dynamic = ["version"]
-description = "Sequencing-batch provenance and confounding audit for public sequencing studies"
+description = "Checks whether public sequencing studies confound biology with sequencing batch"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -17,19 +17,19 @@ train = ["scikit-learn>=1.4"]
 dev = ["pytest>=8", "ruff>=0.5", "scikit-learn>=1.4"]
 
 [project.scripts]
-seqprovenance = "seqprovenance.cli:main"
+batchsentry = "batchsentry.cli:main"
 
 [project.urls]
 Homepage = "https://www.omicsedge.bio"
 
 [tool.setuptools.dynamic]
-version = { attr = "seqprovenance.__version__" }
+version = { attr = "batchsentry.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-seqprovenance = ["data/*.json"]
+batchsentry = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

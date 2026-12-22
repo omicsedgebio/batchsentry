@@ -1,6 +1,6 @@
 import pytest
 
-from seqprovenance.readnames import parse_read_name
+from batchsentry.readnames import parse_read_name
 
 
 def test_casava18_with_ena_prefix():

@@ -1,7 +1,7 @@
 from helpers import make_fastq
 
-from seqprovenance.fastq import decompress_prefix, records_from_gzip_prefix
-from seqprovenance.fingerprint import MIN_READS, compute_fingerprint
+from batchsentry.fastq import decompress_prefix, records_from_gzip_prefix
+from batchsentry.fingerprint import MIN_READS, compute_fingerprint
 
 
 def test_truncated_gzip_keeps_only_complete_records():

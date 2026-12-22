@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "SeqProvenance: sequencing-batch provenance and confounding audit for public sequencing studies"
+title: "BatchSentry: checks whether public sequencing studies confound biology with sequencing batch"
 type: software
 authors:
   - family-names: Pathak

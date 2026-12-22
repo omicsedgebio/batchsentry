@@ -80,7 +80,7 @@ class PairModel:
 
     def to_json(self) -> dict:
         return {
-            "format": "seqprovenance-pair-model/1",
+            "format": "batchsentry-pair-model/1",
             "features": PAIR_FEATURES,
             "mean": self.mean.round(8).tolist(),
             "scale": self.scale.round(8).tolist(),
@@ -91,7 +91,7 @@ class PairModel:
 
     @classmethod
     def from_json(cls, d: dict) -> PairModel:
-        if d.get("format") != "seqprovenance-pair-model/1" or d.get("features") != PAIR_FEATURES:
+        if d.get("format") != "batchsentry-pair-model/1" or d.get("features") != PAIR_FEATURES:
             raise ValueError("model file does not match this version's feature set")
         return cls(np.array(d["mean"]), np.array(d["scale"]), np.array(d["coef"]), float(d["intercept"]), d["meta"])
 

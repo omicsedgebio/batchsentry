@@ -1,5 +1,5 @@
 {
-  "title": "SeqProvenance: sequencing-batch provenance and confounding audit for public sequencing studies",
+  "title": "BatchSentry: checks whether public sequencing studies confound biology with sequencing batch",
   "upload_type": "software",
   "description": "Recovers which flowcell each run of a public sequencing study came from (original read names; experimental fingerprint-based inference when names were stripped) and checks whether biological conditions are separable from sequencing batch.",
   "creators": [{ "name": "Pathak, Priyansh", "affiliation": "OmicsEdgeBio" }],

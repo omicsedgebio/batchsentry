@@ -8,11 +8,11 @@ import random
 
 import numpy as np
 
-from seqprovenance.audit import observed_batch
-from seqprovenance.confounding import assess
-from seqprovenance.fastq import parse_fastq_text
-from seqprovenance.fingerprint import compute_fingerprint
-from seqprovenance.model import PAIR_FEATURES, PairModel, cluster_runs, pair_features, pairwise_probability
+from batchsentry.audit import observed_batch
+from batchsentry.confounding import assess
+from batchsentry.fastq import parse_fastq_text
+from batchsentry.fingerprint import compute_fingerprint
+from batchsentry.model import PAIR_FEATURES, PairModel, cluster_runs, pair_features, pairwise_probability
 
 
 def fastq_text(n, header, length, qlo, qhi, seed, n_rate=0.0, poly_g=0.0):
@@ -28,10 +28,30 @@ def fastq_text(n, header, length, qlo, qhi, seed, n_rate=0.0, poly_g=0.0):
 
 
 runs = [
-    ("R1", "treated", "Illumina NovaSeq 6000", fastq_text(120, lambda i: f"ERR1.{i} A001:3:HFCAAAA:1:1101:{i}:5 1:N:0:1", 60, 30, 40, 1)),
-    ("R2", "treated", "Illumina NovaSeq 6000", fastq_text(120, lambda i: f"ERR2.{i} A001:3:HFCAAAA:2:1101:{i}:5 1:N:0:1", 60, 30, 40, 2)),
-    ("R3", "control", "Illumina NovaSeq 6000", fastq_text(120, lambda i: f"ERR3.{i}", 60, 5, 25, 3, n_rate=0.02, poly_g=0.2)),
-    ("R4", "control", "Illumina HiSeq 2500", fastq_text(120, lambda i: f"ERR4.{i} HWI-ST1:7:C1BBBXX:3:1101:{i}:9/1", 75, 5, 25, 4, n_rate=0.02)),
+    (
+        "R1",
+        "treated",
+        "Illumina NovaSeq 6000",
+        fastq_text(120, lambda i: f"ERR1.{i} A001:3:HFCAAAA:1:1101:{i}:5 1:N:0:1", 60, 30, 40, 1),
+    ),
+    (
+        "R2",
+        "treated",
+        "Illumina NovaSeq 6000",
+        fastq_text(120, lambda i: f"ERR2.{i} A001:3:HFCAAAA:2:1101:{i}:5 1:N:0:1", 60, 30, 40, 2),
+    ),
+    (
+        "R3",
+        "control",
+        "Illumina NovaSeq 6000",
+        fastq_text(120, lambda i: f"ERR3.{i}", 60, 5, 25, 3, n_rate=0.02, poly_g=0.2),
+    ),
+    (
+        "R4",
+        "control",
+        "Illumina HiSeq 2500",
+        fastq_text(120, lambda i: f"ERR4.{i} HWI-ST1:7:C1BBBXX:3:1101:{i}:9/1", 75, 5, 25, 4, n_rate=0.02),
+    ),
     ("R5", "control", None, fastq_text(30, lambda i: f"SRR5.{i} {i}/1", 60, 30, 40, 5)),
 ]
 model = PairModel(
@@ -47,10 +67,22 @@ for k, (acc, cond, im, text) in enumerate(runs):
     recs = list(parse_fastq_text(text))
     batch, scheme, _ = observed_batch([r.header for r in recs], "run")
     fp = compute_fingerprint(recs)
-    out["runs"].append({"run": acc, "condition": cond, "instrument_model": im, "fastq": text, "n_records": len(recs),
-                        "observed_batch": batch, "scheme": scheme, "fingerprint": fp.to_dict() if fp else None})
+    out["runs"].append(
+        {
+            "run": acc,
+            "condition": cond,
+            "instrument_model": im,
+            "fastq": text,
+            "n_records": len(recs),
+            "observed_batch": batch,
+            "scheme": scheme,
+            "fingerprint": fp.to_dict() if fp else None,
+        }
+    )
     if fp:
-        fps.append(fp); inst.append(im); idx.append(k)
+        fps.append(fp)
+        inst.append(im)
+        idx.append(k)
 out["pair_features_0_3"] = pair_features(fps[0], fps[2], inst[0], inst[2])
 P = pairwise_probability(model, fps, inst)
 out["pairwise_probability"] = P.round(10).tolist()
@@ -59,8 +91,12 @@ out["observed_report"] = assess([(r["condition"], r["observed_batch"]) for r in 
 lab = {i: f"inferred:{c + 1}" for i, c in zip(idx, out["clusters"])}
 out["inferred_report"] = assess([(r["condition"], lab.get(k)) for k, r in enumerate(out["runs"])]).to_dict()
 out["confounding_cases"] = []
-for case in ([("a", "B1"), ("a", "B1"), ("b", "B2")], [("a", "B1"), ("b", "B1"), ("a", "B2"), ("b", "B2")],
-             [("a", "B1")] * 6 + [("b", "B2")] * 6 + [("a", "B3"), ("b", "B3")], [("a", "B1"), ("b", None)],
-             [("a", "B1"), ("b", "B1"), ("c", "B2"), ("c", "B2"), ("a", "B3")]):
+for case in (
+    [("a", "B1"), ("a", "B1"), ("b", "B2")],
+    [("a", "B1"), ("b", "B1"), ("a", "B2"), ("b", "B2")],
+    [("a", "B1")] * 6 + [("b", "B2")] * 6 + [("a", "B3"), ("b", "B3")],
+    [("a", "B1"), ("b", None)],
+    [("a", "B1"), ("b", "B1"), ("c", "B2"), ("c", "B2"), ("a", "B3")],
+):
     out["confounding_cases"].append({"runs": case, "report": assess(case).to_dict()})
 print(json.dumps(out, indent=1, allow_nan=False))

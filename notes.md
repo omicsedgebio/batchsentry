@@ -1,4 +1,4 @@
-# OmicsSeqProvenance — running log
+# BatchSentry — running log
 Status: waiting for approval (GitHub repo/push)
 Started: 2026-12-22 · Last updated: 2026-12-22
 
@@ -14,11 +14,11 @@ Tool + study: is condition confounded with sequencing batch in public studies, a
 - 2026-12-22: Pilot done: LOSO 22 studies/352 runs, pair AUC 0.84, median ARI 0.46 vs 0.00 baseline; 3/11 single-flowcell over-split. Cannot-link read-length constraint added. Commit 115a89e.
 
 ## Next step
-Owner approves creating omicsedgebio/seqprovenance and pushing main; then freeze study/PROTOCOL.md (approval) and run the main study in Actions.
+Owner approves creating omicsedgebio/batchsentry and pushing main; then freeze study/PROTOCOL.md (approval) and run the main study in Actions.
 
 ## Decisions
 - MIT licence, matching Atlas/OmicsLens (Claude, routine; open core leaves room for hosted paid audits later).
-- Name SeqProvenance (no PyPI/GitHub collision found 2026-12-22).
+- Name BatchSentry (no PyPI/GitHub collision found 2026-12-22).
 - Logistic pair model on interpretable distances, not a deep model: free labels are within-study pairs, model must run identically in the browser (JSON weights).
 - Pilot ≤ ~10 MB FASTQ heads locally; main study only in GitHub Actions (CLAUDE.md compute rules).
 

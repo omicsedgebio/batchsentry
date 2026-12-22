@@ -1,4 +1,4 @@
-from seqprovenance.confounding import assess, cramers_v_corrected
+from batchsentry.confounding import assess, cramers_v_corrected
 
 
 def test_fully_confounded():

@@ -1,5 +1,5 @@
 {
-  "format": "seqprovenance-pair-model/1",
+  "format": "batchsentry-pair-model/1",
   "features": [
     "quality_profile_dist",
     "low_quality_profile_dist",

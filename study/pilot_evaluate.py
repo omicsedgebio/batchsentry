@@ -20,8 +20,8 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import adjusted_rand_score, average_precision_score, roc_auc_score
 
-from seqprovenance.fingerprint import Fingerprint
-from seqprovenance.model import cluster_runs, fit_pair_model, pair_features, pairwise_probability
+from batchsentry.fingerprint import Fingerprint
+from batchsentry.model import cluster_runs, fit_pair_model, pair_features, pairwise_probability
 
 HERE = Path(__file__).parent
 SEED = 20261222
@@ -109,15 +109,18 @@ def main() -> None:
             "status": "pilot",
             "note": "Pilot model; trained on a small convenience sample. Not validated. See study/pilot_results.json.",
             "trained_on_studies": sorted(data),
-            "n_pairs": int(len(final_y)),
+            "n_pairs": len(final_y),
             "seed": SEED,
         },
         seed=SEED,
     )
     (HERE.parent / "models").mkdir(exist_ok=True)
     (HERE.parent / "models" / "pair_model_pilot.json").write_text(json.dumps(final.to_json(), indent=2) + "\n")
-    out = {"summary": summary, "per_study": per_study, "coefficients": dict(zip(final.to_json()["features"],
-                                                                              final.to_json()["coef"]))}
+    out = {
+        "summary": summary,
+        "per_study": per_study,
+        "coefficients": dict(zip(final.to_json()["features"], final.to_json()["coef"])),
+    }
     (HERE / "out" / "pilot_results.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out["summary"], indent=2))
     print(json.dumps(out["coefficients"], indent=2))

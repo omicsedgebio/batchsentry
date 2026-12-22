@@ -1,6 +1,8 @@
-# SeqProvenance
+# BatchSentry
 
-**Was the condition sequenced on its own flowcell?** SeqProvenance audits a public sequencing study (ENA/SRA) for confounding between the biological condition and sequencing batch.
+**Checks whether public sequencing studies confound biology with sequencing batch.**
+
+Was the condition sequenced on its own flowcell? BatchSentry audits a public sequencing study (ENA/SRA) for confounding between the biological condition and sequencing batch.
 
 Status: **v0.1, in development.** Not released. The fingerprint model is an unvalidated pilot.
 
@@ -25,8 +27,8 @@ When every sample of one condition was sequenced on one flowcell and every sampl
 ```bash
 python3.11 -m venv .venv
 .venv/bin/pip install -e '.[dev]'
-.venv/bin/seqprovenance fields PRJEB2445
-.venv/bin/seqprovenance audit PRJEB2445 --condition-field experiment_title --condition-regex '(paired end|sequencing:)' -o report.json
+.venv/bin/batchsentry fields PRJEB2445
+.venv/bin/batchsentry audit PRJEB2445 --condition-field experiment_title --condition-regex '(paired end|sequencing:)' -o report.json
 ```
 To supply your own condition labels instead, pass `--conditions labels.tsv`, a TSV with `run_accession` and `condition` columns.
 
@@ -36,17 +38,17 @@ Tests (offline; live ENA tests are opt-in with `-m network`):
 ```
 
 ## Browser edition
-The same logic runs in the browser on omicsedge.bio (Sequencing Provenance Audit, in development). It is a TypeScript port, parity-tested against `scripts/make_golden.py`.
+The same logic runs in the browser on omicsedge.bio (BatchSentry page under Tools, in development). It is a TypeScript port, parity-tested against `scripts/make_golden.py`.
 
 ## Layout
 | Path | What |
 |---|---|
-| `src/seqprovenance/readnames.py` | Read-name formats → instrument / flowcell / lane |
-| `src/seqprovenance/fastq.py` | Records from a truncated gzip prefix |
-| `src/seqprovenance/fingerprint.py` | Per-run technical fingerprint |
-| `src/seqprovenance/model.py` | Pairwise same-run model, clustering, JSON export |
-| `src/seqprovenance/confounding.py` | Identifiability and imbalance verdict |
-| `src/seqprovenance/audit.py`, `ena.py`, `cli.py` | Orchestration, archive client, command line |
+| `src/batchsentry/readnames.py` | Read-name formats → instrument / flowcell / lane |
+| `src/batchsentry/fastq.py` | Records from a truncated gzip prefix |
+| `src/batchsentry/fingerprint.py` | Per-run technical fingerprint |
+| `src/batchsentry/model.py` | Pairwise same-run model, clustering, JSON export |
+| `src/batchsentry/confounding.py` | Identifiability and imbalance verdict |
+| `src/batchsentry/audit.py`, `ena.py`, `cli.py` | Orchestration, archive client, command line |
 | `study/` | Pilot scripts, the draft protocol for the main study |
 | `models/` | Model files (pilot only, for now) |
 | `paper/` | Manuscript outline |

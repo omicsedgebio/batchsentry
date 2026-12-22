@@ -120,7 +120,7 @@ def audit_runs(
 
     observed_report = assess([(r["condition"], r["observed_batch"]) for r in runs]).to_dict()
     return {
-        "tool": "seqprovenance",
+        "tool": "batchsentry",
         "version": __version__,
         "batch_level": level,
         "condition_rule": None if conditions is not None or rule is None else rule.__dict__,

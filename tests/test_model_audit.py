@@ -1,8 +1,8 @@
 import numpy as np
 from helpers import make_fastq
 
-from seqprovenance.audit import ConditionRule, audit_runs, suggest_condition_fields
-from seqprovenance.model import PAIR_FEATURES, PairModel, cluster_runs, fit_pair_model
+from batchsentry.audit import ConditionRule, audit_runs, suggest_condition_fields
+from batchsentry.model import PAIR_FEATURES, PairModel, cluster_runs, fit_pair_model
 
 
 def test_cluster_runs_threshold():
@@ -25,7 +25,7 @@ def test_model_rejects_wrong_feature_set():
     import pytest
 
     bad = {
-        "format": "seqprovenance-pair-model/1",
+        "format": "batchsentry-pair-model/1",
         "features": ["x"],
         "mean": [],
         "scale": [],
@@ -88,9 +88,9 @@ def test_suggest_condition_fields():
 
 
 def test_cannot_link_only_for_untrimmed_runs():
-    from seqprovenance.fastq import records_from_gzip_prefix
-    from seqprovenance.fingerprint import compute_fingerprint
-    from seqprovenance.model import cannot_link
+    from batchsentry.fastq import records_from_gzip_prefix
+    from batchsentry.fingerprint import compute_fingerprint
+    from batchsentry.model import cannot_link
 
     a = compute_fingerprint(records_from_gzip_prefix(make_fastq(100, lambda i: f"a{i}", length=50)))
     b = compute_fingerprint(records_from_gzip_prefix(make_fastq(100, lambda i: f"b{i}", length=75)))

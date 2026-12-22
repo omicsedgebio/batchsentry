@@ -13,5 +13,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -e '.[dev]'
-      - run: ruff check src tests
+      - run: ruff check src tests study scripts
       - run: pytest -q

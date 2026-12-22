@@ -9,10 +9,10 @@ import sys
 import time
 from pathlib import Path
 
-from seqprovenance import ena
-from seqprovenance.audit import observed_batch
-from seqprovenance.fastq import records_from_gzip_prefix
-from seqprovenance.fingerprint import compute_fingerprint
+from batchsentry import ena
+from batchsentry.audit import observed_batch
+from batchsentry.fastq import records_from_gzip_prefix
+from batchsentry.fingerprint import compute_fingerprint
 
 HEAD_BYTES = 32768
 OUT_DIR = Path(__file__).parent / "out"
@@ -25,8 +25,14 @@ def main() -> None:
         for study in studies:
             for row in ena.run_metadata(study):
                 url = ena.first_fastq_url(row)
-                rec = {"study": study, "run": row["run_accession"], "instrument_model": row["instrument_model"],
-                       "library_layout": row["library_layout"], "fingerprint": None, "flowcell": None}
+                rec = {
+                    "study": study,
+                    "run": row["run_accession"],
+                    "instrument_model": row["instrument_model"],
+                    "library_layout": row["library_layout"],
+                    "fingerprint": None,
+                    "flowcell": None,
+                }
                 if url:
                     try:
                         recs = records_from_gzip_prefix(ena.fetch_head(url, HEAD_BYTES))

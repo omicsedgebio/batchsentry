@@ -9,7 +9,7 @@ import urllib.parse
 import urllib.request
 
 PORTAL = "https://www.ebi.ac.uk/ena/portal/api/filereport"
-USER_AGENT = "seqprovenance/0.1 (+https://github.com/omicsedgebio)"
+USER_AGENT = "batchsentry/0.1 (+https://github.com/omicsedgebio)"
 RUN_FIELDS = [
     "run_accession",
     "study_accession",

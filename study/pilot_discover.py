@@ -12,9 +12,9 @@ import urllib.parse
 from collections import defaultdict
 from pathlib import Path
 
-from seqprovenance import ena
-from seqprovenance.fastq import records_from_gzip_prefix
-from seqprovenance.readnames import parse_read_name
+from batchsentry import ena
+from batchsentry.fastq import records_from_gzip_prefix
+from batchsentry.readnames import parse_read_name
 
 SEED = 20261222
 OUT = Path(__file__).parent / "out" / "pilot_candidates.tsv"
@@ -41,8 +41,13 @@ def main(n_studies: int = 60, n_days: int = 40) -> None:
         nxt = (dt.date.fromisoformat(day) + dt.timedelta(days=7)).isoformat()
         query = QUERY_BASE + f" AND first_public>={day} AND first_public<{nxt}"  # '=' on dates matches nothing
         q = urllib.parse.urlencode(
-            {"result": "read_run", "query": query, "fields": "run_accession,study_accession,fastq_ftp",
-             "format": "tsv", "limit": 0}
+            {
+                "result": "read_run",
+                "query": query,
+                "fields": "run_accession,study_accession,fastq_ftp",
+                "format": "tsv",
+                "limit": 0,
+            }
         )
         text = ena._get("https://www.ebi.ac.uk/ena/portal/api/search?" + q).decode()
         for row in csv.DictReader(text.splitlines(), delimiter="\t"):
@@ -55,7 +60,7 @@ def main(n_studies: int = 60, n_days: int = 40) -> None:
         w = csv.writer(fh, delimiter="\t")
         w.writerow(["study_accession", "n_runs", "probe_run", "scheme", "has_flowcell", "probe_header"])
         for study in eligible[:n_studies]:
-            row = sorted(by_study[study], key=lambda r: r["run_accession"])[0]
+            row = min(by_study[study], key=lambda r: r["run_accession"])
             url = ena.first_fastq_url(row)
             scheme, has_fc, header = "no_fastq", False, ""
             if url:
