@@ -1,5 +1,5 @@
 name: main-study
-# Pre-registered main study (study/PROTOCOL.md v1.0). Manual trigger only.
+# Pre-registered main study (study/PROTOCOL.md v1.1). Manual trigger only.
 # Reads at most 64 KB per run from ENA; stores parsed batches, conditions,
 # verdicts and fingerprints as workflow artifacts. Never stores reads.
 on:

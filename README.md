@@ -155,7 +155,7 @@ In practice the archive usually removes them. In a check of 36 public nanopore s
 | `src/batchsentry/` | Python package: read names, FASTQ heads, fingerprints, pair model, design check, ENA client, CLI |
 | `web/` | Browser edition (TypeScript), parity-tested against the Python package |
 | `docs/` | The live tool served by GitHub Pages, plus README figures |
-| `study/` | Pilot scripts and results; draft protocol for the main study |
+| `study/` | Pilot scripts and results; the main-study protocol (v1.1) and pipeline |
 | `models/` | Model files (pilot) |
 | `scripts/` | Parity fixture and figure generators |
 | `paper/` | Manuscript outline |
@@ -181,7 +181,8 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 
 - [x] v0.1: CLI, browser tool, pilot model, pilot evaluation
 - [x] Freeze the study protocol ([`study/PROTOCOL.md`](study/PROTOCOL.md) v1.0, 22 Dec 2026)
-- [ ] Main study: about 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); in progress
+- [x] Main study v1.0 run (23 Dec 2026). It drew its sample from too few release weeks, so the protocol was amended (v1.1: studies drawn from every week, 2014–2024)
+- [ ] Main study v1.1: about 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); in progress
 - [ ] Preprint, with a versioned release and Zenodo DOI
 - [ ] Condition labels from BioSamples attributes
 - [ ] Batch-aware recommendations for archives and submitters

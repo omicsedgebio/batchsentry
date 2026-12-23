@@ -1,6 +1,6 @@
 # Study protocol: sequencing-batch confounding in public RNA-seq, and recovery of stripped batch information
 
-Status: **FROZEN v1.0, 22 December 2026.** Changes after this date go in the *Amendments* section below, dated, with a reason, and never overwrite the text above it. The frozen settings are in `study/main/config.py` and the condition rule in `src/batchsentry/conditions.py`; their SHA-256 hashes are listed at the end.
+Status: **FROZEN v1.0, 22 December 2026; Amendment 1 (v1.1), 23 December 2026.** Changes after this date go in the *Amendments* section below, dated, with a reason, and never overwrite the text above it. The frozen settings are in `study/main/config.py` and the condition rule in `src/batchsentry/conditions.py`; their SHA-256 hashes are listed at the end.
 
 The pilot (`study/pilot_results.json`, 22 studies; see README) informed only the sample size, the feature choices and the single-cell stratum. Pilot studies are excluded from the main study.
 
@@ -60,4 +60,24 @@ As implemented in `batchsentry.confounding.assess` at the freeze commit: CONFOUN
   - `src/batchsentry/readnames.py`: `45802408e24fe2a67d22db379f9214ac4d3b0f6ad3eb0d77304ef49039ca3d59`
 
 ## Amendments
-None.
+
+### Amendment 1 (v1.1), 23 December 2026: sampling frame spread over every release week
+
+**What happened.** The v1.0 main study ran to completion (GitHub Actions run 51196399399, 22–23 December 2026, 0 study errors). Its frame step stops once the frame size is reached. Bulk RNA-seq is so common that the bulk frame (1,857 studies) filled from **7** random release weeks, and the single-cell frame (539) from **19**. The v1.0 sample is therefore a cluster sample of a few weeks: the bulk analysis set has no studies from 2023–2024 and 844 of 991 probed studies from 2020–2022. Wilson intervals assume independent studies and are too narrow for such a sample, and the year-bin outcomes cannot be estimated. The v1.0 results are kept as recorded and are reported in the paper as the v1.0 run, but they describe only studies first public in those weeks.
+
+**Disclosure.** This amendment was written after the v1.0 results were seen. It changes only how studies are sampled and how proportions are estimated. The condition rule, the verdicts, the batch parsing and the eligibility rules are unchanged (hashes below match the v1.0 freeze record).
+
+**Changes.**
+- **Frame.** Every non-overlapping 7-day `first_public` window from 2014-01-01 (574 windows; the last starts 2024-12-25) is queried, in date order. Each study belongs to the first window in which any of its matching runs became public; pilot studies are removed. From each window at most **3** studies are drawn per stratum, by SHA-256 of `20261223:draw:<study accession>` (independent of the analysis-set order key). Each drawn study carries the design weight *n_window / n_drawn*, where *n_window* is the number of the window's new studies. The frame-size stopping rule and `MAX_WINDOWS` are removed.
+- **Analysis set.** Unchanged rule: the first `target` eligible studies by SHA-256 of `20261223:<study accession>` (1,000 bulk, 300 single-cell). If fewer are eligible, all eligible studies are used and the shortfall is reported.
+- **Estimation.** Every proportion is reported (a) unweighted with a Wilson 95% CI and (b) weighted by the design weight, with a 95% percentile CI from a cluster bootstrap over release windows (2,000 replicates, seeded). The **primary outcome** becomes the weighted bulk CONFOUNDED proportion at run level; the unweighted estimate is reported beside it. Year-bin outcomes are as in v1.0.
+- **Dry run.** 3 seeded random windows per stratum.
+- Run in GitHub Actions as before; cost $0.
+
+**Added limitation.** A study whose earliest matching run became public before 2014 but which has runs released later is included through its first window inside the period.
+
+**SHA-256 at Amendment 1:**
+  - `study/main/config.py`: `5709a3c8c84ac694d4039c4a6a46bbcf2dbd57a3e6e63f35e973a6bb27c5cf23`
+  - `study/main/frame.py`: `2169d0cf673218f54895692ca7575dcef44362fe453dc8c4aa037cc5fb47f281`
+  - `study/main/aggregate.py`: `a6d4d30a1b662fafe2074bceb94caab43ce1214e23d412b8e1a8e14086b41fa8`
+  - `src/batchsentry/conditions.py`, `confounding.py`, `readnames.py`: unchanged from v1.0 (hashes above).

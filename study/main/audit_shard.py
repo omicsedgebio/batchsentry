@@ -155,6 +155,8 @@ def main() -> None:
                     "error": f"{type(exc).__name__}: {str(exc)[:200]}",
                 }
             rec["order_key"] = row["order_key"]
+            rec["window_start"] = row.get("window_start")
+            rec["weight"] = float(row["weight"]) if row.get("weight") else 1.0
             out.write(json.dumps(rec, sort_keys=True) + "\n")
             out.flush()
             v = rec.get("assessment_run", {}).get("verdict", "-")

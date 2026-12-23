@@ -1,7 +1,12 @@
-"""Main study step 1: build the sampling frame of public studies from random 7-day release windows.
+"""Main study step 1: build the sampling frame from every 7-day release window (PROTOCOL.md v1.1).
 
-Output: <out>/frame.tsv (stratum, study_accession, order_key, shard). The analysis set is
-the first `target` *eligible* studies per stratum in order_key order (see PROTOCOL.md).
+Each study belongs to the first window, in date order, in which any of its matching runs became
+public. From each window at most `window_cap` studies are drawn (lowest draw_key first); each
+drawn study carries the design weight n_window / n_drawn so archive-wide estimates can be made.
+
+Output: <out>/frame.tsv (stratum, study_accession, order_key, window_start, n_window, n_drawn,
+weight, shard). The analysis set is the first `target` *eligible* studies per stratum in
+order_key order.
 """
 
 from __future__ import annotations
@@ -33,12 +38,26 @@ def pilot_studies() -> set[str]:
     return {r["study_accession"] for r in csv.DictReader(p.open(), delimiter="\t")}
 
 
-def window_starts(rng: random.Random) -> list[dt.date]:
+def window_starts() -> list[dt.date]:
+    """Every non-overlapping window [start, start + WINDOW_DAYS) that ends by DATE_END."""
     start = dt.date.fromisoformat(config.DATE_START)
-    last = dt.date.fromisoformat(config.DATE_END) - dt.timedelta(days=config.WINDOW_DAYS)
-    days = [start + dt.timedelta(days=i) for i in range((last - start).days + 1)]
-    rng.shuffle(days)
-    return days
+    end = dt.date.fromisoformat(config.DATE_END) + dt.timedelta(days=1)
+    out = []
+    while start + dt.timedelta(days=config.WINDOW_DAYS) <= end:
+        out.append(start)
+        start += dt.timedelta(days=config.WINDOW_DAYS)
+    return out
+
+
+def draw_key(study: str) -> str:
+    """Within-window draw order. Independent of order_key, so the later analysis-set cut
+    (lowest order_key) does not favour studies from crowded windows."""
+    return hashlib.sha256(f"{config.SEED}:draw:{study}".encode()).hexdigest()
+
+
+def draw(new_studies: set[str], cap: int) -> list[str]:
+    """The window's draw: `cap` studies chosen by a seeded hash (a simple random sample)."""
+    return sorted(new_studies, key=draw_key)[:cap]
 
 
 def studies_in_window(query: str, day: dt.date) -> set[str]:
@@ -65,25 +84,38 @@ def main() -> None:
     exclude = pilot_studies()
     rows = []
     for stratum, cfg in config.STRATA.items():
-        want = config.DRY_RUN[stratum] * 3 if a.dry_run else cfg["frame"]
-        rng = random.Random(f"{config.SEED}:{stratum}")
-        found: set[str] = set()
-        n_windows = 0
-        for day in window_starts(rng):
-            if len(found) >= want or n_windows >= config.MAX_WINDOWS:
-                break
-            found |= studies_in_window(cfg["query"], day) - exclude
-            n_windows += 1
+        windows = window_starts()
+        if a.dry_run:
+            windows = sorted(random.Random(f"{config.SEED}:{stratum}").sample(windows, config.DRY_RUN_WINDOWS))
+        seen: set[str] = set(exclude)
+        drawn_rows = []
+        n_nonempty = 0
+        for day in windows:
+            new = studies_in_window(cfg["query"], day) - seen
+            seen |= new
             time.sleep(ena.POLITE_DELAY_S)
-        print(f"{stratum}: {len(found)} studies from {n_windows} windows", file=sys.stderr)
-        ordered = sorted(found, key=order_key)
-        rows += [(stratum, s, order_key(s)) for s in ordered]
+            if not new:
+                continue
+            n_nonempty += 1
+            picked = draw(new, cfg["window_cap"])
+            w = len(new) / len(picked)
+            drawn_rows += [
+                (stratum, s, order_key(s), day.isoformat(), len(new), len(picked), round(w, 6)) for s in picked
+            ]
+        print(
+            f"{stratum}: {len(drawn_rows)} studies drawn from {n_nonempty} non-empty of {len(windows)} windows; "
+            f"{len(seen) - len(exclude)} studies in the population",
+            file=sys.stderr,
+        )
+        rows += sorted(drawn_rows, key=lambda r: r[2])
     n_shards = 2 if a.dry_run else config.N_SHARDS
     with (a.out / "frame.tsv").open("w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t")
-        w.writerow(["stratum", "study_accession", "order_key", "shard"])
-        for i, (stratum, s, k) in enumerate(rows):
-            w.writerow([stratum, s, k, i % n_shards])
+        w.writerow(
+            ["stratum", "study_accession", "order_key", "window_start", "n_window", "n_drawn", "weight", "shard"]
+        )
+        for i, row in enumerate(rows):
+            w.writerow([*row, i % n_shards])
     print(f"wrote {len(rows)} studies, {n_shards} shards", file=sys.stderr)
 
 

@@ -1,7 +1,12 @@
 """Main study step 3: merge shard outputs, fix the analysis set, and compute the pre-registered Q1/Q2 outcomes.
 
-Outputs in <out>: summary.json (outcomes with Wilson 95% CIs and the study flow) and
-studies.tsv (one line per audited study: the public per-study index).
+Every proportion is reported two ways (PROTOCOL.md v1.1):
+- k, n, p, lo, hi: unweighted, with a Wilson 95% CI (the sample as drawn);
+- p_w, lo_w, hi_w: weighted by the frame's design weight, with a 95% percentile CI from a
+  cluster bootstrap over release windows (the archive-wide estimate; primary in v1.1).
+
+Outputs in <out>: summary.json (outcomes and the study flow) and studies.tsv (one line per
+analysed study: the public per-study index).
 """
 
 from __future__ import annotations
@@ -10,6 +15,7 @@ import argparse
 import csv
 import json
 import math
+import random
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -31,6 +37,41 @@ def wilson(k: int, n: int, z: float = 1.959964) -> dict:
     return {"k": k, "n": n, "p": round(p, 4), "lo": round(max(0.0, c - h), 4), "hi": round(min(1.0, c + h), 4)}
 
 
+def weighted(items: list[tuple[str, float, bool]], reps: int, seed: str) -> dict:
+    """Weighted proportion of True among (window, weight, flag) items, with a cluster bootstrap CI.
+
+    Windows, not studies, are resampled, because studies drawn from the same release window
+    are not independent draws."""
+    if not items:
+        return {"p_w": None, "lo_w": None, "hi_w": None, "n_windows": 0}
+    by_window: dict[str, list[tuple[float, bool]]] = defaultdict(list)
+    for win, w, f in items:
+        by_window[win].append((w, f))
+    sums = [(sum(w * f for w, f in v), sum(w for w, _ in v)) for v in by_window.values()]
+
+    def est(cl: list[tuple[float, float]]) -> float:
+        den = sum(d for _, d in cl)
+        return sum(n for n, _ in cl) / den if den else 0.0
+
+    rng = random.Random(seed)
+    boots = sorted(est(rng.choices(sums, k=len(sums))) for _ in range(reps))
+    return {
+        "p_w": round(est(sums), 4),
+        "lo_w": round(boots[int(0.025 * reps)], 4),
+        "hi_w": round(boots[min(reps - 1, int(0.975 * reps))], 4),
+        "n_windows": len(sums),
+    }
+
+
+def proportion(recs: list[dict], pred, label: str) -> dict:
+    """Unweighted Wilson and weighted bootstrap estimates of pred over recs."""
+    flags = [bool(pred(r)) for r in recs]
+    items = [
+        (r.get("window_start") or r["study"], float(r.get("weight", 1.0)), f) for r, f in zip(recs, flags, strict=True)
+    ]
+    return wilson(sum(flags), len(flags)) | weighted(items, config.BOOTSTRAP_REPS, f"{config.SEED}:{label}")
+
+
 def year_bin(y: int | None) -> str:
     for lo, hi in YEAR_BINS:
         if y is not None and lo <= y <= hi:
@@ -38,17 +79,21 @@ def year_bin(y: int | None) -> str:
     return "other"
 
 
-def verdict_table(studies: list[dict], level: str) -> dict:
-    counts = Counter(s[f"assessment_{level}"]["verdict"] for s in studies)
-    n = sum(counts[v] for v in VERDICTS)
-    out = {v: wilson(counts[v], n) for v in VERDICTS}
-    out["CONFOUNDED_or_UNBALANCED"] = wilson(counts["CONFOUNDED"] + counts["UNBALANCED"], n)
-    multi = counts["CONFOUNDED"] + counts["UNBALANCED"] + counts["BALANCED"]
-    out["CONFOUNDED_among_multi_batch"] = wilson(counts["CONFOUNDED"], multi)
+def verdict_table(studies: list[dict], level: str, label: str) -> dict:
+    def v(s: dict) -> str:
+        return s[f"assessment_{level}"]["verdict"]
+
+    pool = [s for s in studies if v(s) in VERDICTS]
+    out = {k: proportion(pool, lambda s, k=k: v(s) == k, f"{label}:{level}:{k}") for k in VERDICTS}
+    out["CONFOUNDED_or_UNBALANCED"] = proportion(
+        pool, lambda s: v(s) in ("CONFOUNDED", "UNBALANCED"), f"{label}:{level}:CU"
+    )
+    multi = [s for s in pool if v(s) != "SINGLE_BATCH"]
+    out["CONFOUNDED_among_multi_batch"] = proportion(multi, lambda s: v(s) == "CONFOUNDED", f"{label}:{level}:CM")
     return out
 
 
-def stratum_summary(recs: list[dict], target: int) -> tuple[dict, list[dict]]:
+def stratum_summary(recs: list[dict], target: int, stratum: str) -> tuple[dict, list[dict]]:
     audited = sorted((r for r in recs if "error" not in r), key=lambda r: r["order_key"])
     eligible = [r for r in audited if r.get("eligible")]
     analysis = eligible[:target]
@@ -61,22 +106,32 @@ def stratum_summary(recs: list[dict], target: int) -> tuple[dict, list[dict]]:
     for r in probed:
         by_archive[r["archive"]].append(r)
         by_year[year_bin(r.get("year"))].append(r)
+
+    def keeps(r: dict) -> bool:
+        return r["retains_flowcell"]
+
     q2 = {
-        "overall": wilson(len(retained), len(probed)),
-        "by_archive": {k: wilson(sum(x["retains_flowcell"] for x in v), len(v)) for k, v in sorted(by_archive.items())},
-        "by_year": {k: wilson(sum(x["retains_flowcell"] for x in v), len(v)) for k, v in sorted(by_year.items())},
+        "overall": proportion(probed, keeps, f"{stratum}:q2"),
+        "by_archive": {k: proportion(v, keeps, f"{stratum}:q2:{k}") for k, v in sorted(by_archive.items())},
+        "by_year": {k: proportion(v, keeps, f"{stratum}:q2:{k}") for k, v in sorted(by_year.items())},
     }
     ev_year = defaultdict(list)
     for r in evaluable:
         ev_year[year_bin(r.get("year"))].append(r)
     q1 = {
-        "run_level": verdict_table(evaluable, "run"),
-        "lane_level": verdict_table([r for r in evaluable if r["assessment_lane"]["verdict"] != "UNRESOLVED"], "lane"),
-        "by_year_run_level": {k: verdict_table(v, "run")["CONFOUNDED"] for k, v in sorted(ev_year.items())},
+        "run_level": verdict_table(evaluable, "run", stratum),
+        "lane_level": verdict_table(
+            [r for r in evaluable if r["assessment_lane"]["verdict"] != "UNRESOLVED"], "lane", stratum
+        ),
+        "by_year_run_level": {
+            k: verdict_table(v, "run", f"{stratum}:{k}")["CONFOUNDED"] for k, v in sorted(ev_year.items())
+        },
         "condition_attribute": dict(Counter(r["condition_attribute"] for r in evaluable)),
     }
     flow = {
         "frame_studies_audited": len(audited),
+        "frame_windows": len({r.get("window_start") for r in audited}),
+        "analysis_windows": len({r.get("window_start") for r in analysis}),
         "study_errors": sum("error" in r for r in recs),
         "eligible": len(eligible),
         "analysis_set": len(analysis),
@@ -98,11 +153,16 @@ def main() -> None:
     a = ap.parse_args()
     recs = [json.loads(line) for p in sorted(a.shards.glob("shard-*.jsonl")) for line in p.open() if line.strip()]
     a.out.mkdir(parents=True, exist_ok=True)
-    summary = {"protocol": "study/PROTOCOL.md v1.0", "dry_run": a.dry_run, "n_records": len(recs), "strata": {}}
+    summary = {
+        "protocol": f"study/PROTOCOL.md v{config.PROTOCOL_VERSION}",
+        "dry_run": a.dry_run,
+        "n_records": len(recs),
+        "strata": {},
+    }
     index = []
     for stratum, cfg in config.STRATA.items():
         target = config.DRY_RUN[stratum] if a.dry_run else cfg["target"]
-        s, analysis = stratum_summary([r for r in recs if r.get("stratum") == stratum], target)
+        s, analysis = stratum_summary([r for r in recs if r.get("stratum") == stratum], target, stratum)
         summary["strata"][stratum] = s
         index += analysis
     (a.out / "summary.json").open("w").write(json.dumps(summary, indent=2, sort_keys=True) + "\n")
@@ -111,6 +171,8 @@ def main() -> None:
         "study",
         "archive",
         "year",
+        "window_start",
+        "weight",
         "n_runs",
         "n_fetched",
         "n_runs_with_flowcell",
@@ -132,6 +194,8 @@ def main() -> None:
                     r["study"],
                     r.get("archive"),
                     r.get("year"),
+                    r.get("window_start"),
+                    r.get("weight"),
                     r.get("n_runs"),
                     r.get("n_fetched"),
                     r.get("n_runs_with_flowcell"),
