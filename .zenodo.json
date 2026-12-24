@@ -1,9 +1,22 @@
 {
   "title": "BatchSentry: checks whether public sequencing studies confound biology with sequencing batch",
   "upload_type": "software",
-  "description": "Recovers which flowcell each run of a public sequencing study came from (original read names; experimental fingerprint-based inference when names were stripped) and checks whether biological conditions are separable from sequencing batch.",
-  "creators": [{ "name": "Pathak, Priyansh", "affiliation": "OmicsEdgeBio" }],
+  "description": "BatchSentry checks whether the conditions of a public sequencing study can be separated from its sequencing flowcells. It reads flowcell identifiers from the original read names and tests whether conditions share flowcells. When names are missing it can infer batches from technical fingerprints of the reads; this part is experimental and reported separately. Includes a command-line tool, a browser tool, and the protocol, pipeline and results of an audit of 1,300 public RNA-seq studies. Not for clinical use.",
+  "creators": [
+    {
+      "name": "Pathak, Priyansh",
+      "affiliation": "OmicsEdge"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["batch effects", "study design", "confounding", "sequencing provenance", "ENA", "SRA"],
-  "access_right": "open"
+  "keywords": [
+    "batch effects",
+    "study design",
+    "confounding",
+    "sequencing provenance",
+    "ENA",
+    "SRA"
+  ],
+  "access_right": "open",
+  "version": "0.1.0"
 }

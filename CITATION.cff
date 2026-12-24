@@ -5,9 +5,9 @@ type: software
 authors:
   - family-names: Pathak
     given-names: Priyansh
-    affiliation: OmicsEdgeBio
+    affiliation: OmicsEdge
 license: MIT
-version: 0.1.0.dev0
+version: 0.1.0
 keywords:
   - batch effects
   - study design

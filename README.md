@@ -174,7 +174,7 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 - [x] Main study v1.1: 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); results in [`study/results/v1.1/`](study/results/v1.1/)
 - [x] Q3: can technical fingerprints recover sequencing batch when read names are stripped? Partly: on 86 held-out studies the model beats every simple baseline (median ARI 0.44 vs 0; pre-registered test p < 0.001), but it wrongly splits 28% of single-flowcell studies and half its CONFOUNDED calls were false, so inferred batches stay experimental. [`study/results/v1.1/q3_test.json`](study/results/v1.1/q3_test.json)
 - [x] Tool ships the frozen Q3 model, and withholds inferred batches for runs outside its training range
-- [ ] Versioned release
+- [x] Versioned release: 0.1.0 ([`CHANGELOG.md`](CHANGELOG.md))
 - [ ] Condition labels from BioSamples attributes
 - [ ] Batch-aware recommendations for archives and submitters
 
