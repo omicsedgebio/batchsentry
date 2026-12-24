@@ -1,6 +1,6 @@
 {
  "accession": "PRJNA292033",
- "source": "v1.1 main study (run 51420678803); Q3 held-out TEST study closest to the median test ARI",
+ "source": "v1.1 main study (run 51420678803); Q3 held-out TEST study closest to the median test ARI among those with a resolved condition",
  "condition_attribute": "tissue",
  "inferred_status": "q3-frozen",
  "threshold": 0.6,

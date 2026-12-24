@@ -40,7 +40,7 @@
 
 <p align="center"><img src="docs/assets/example-heldout-heatmap.svg" alt="Heatmap of 14 runs from PRJNA292033, a study the model never saw in training. Two dark blocks match the two true flowcells; the model still splits them into 4 batches." width="760" /></p>
 
-PRJNA292033 compares eye and retina samples sequenced on two flowcells. It was held out from model training, and it is shown because its score is the closest to the median of all held-out studies, not because it looks good.
+PRJNA292033 compares eye and retina samples sequenced on two flowcells. It was held out from model training, and it is shown because, among held-out studies with a usable condition label, its score (0.53) is the closest to the overall median (0.44), not because it looks good.
 
 - **From read names: Balanced.** Both tissues appear on both flowcells, so tissue and flowcell can be separated.
 - **From fingerprints: Unbalanced.** With the names hidden, the model finds the two flowcells (the two dark blocks) but splits them into 4 batches, which makes the design look worse than it is. This is the model's main weakness, and why inferred results are labelled experimental.
@@ -144,7 +144,6 @@ In practice the archive usually removes them. In a check of 36 public nanopore s
 | `study/` | Protocol, main-study pipeline, Q3 analysis, results and examples |
 | `models/` | Model files: the frozen Q3 model (shipped with the tool) and the earlier pilot |
 | `scripts/` | Parity fixture, figure generators, example re-scoring |
-| `paper/` | Manuscript outline |
 
 ## Development
 
@@ -171,7 +170,7 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 - [x] Main study v1.1: 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); results in [`study/results/v1.1/`](study/results/v1.1/)
 - [x] Q3: can technical fingerprints recover sequencing batch when read names are stripped? Partly: on 86 held-out studies the model beats every simple baseline (median ARI 0.44 vs 0; pre-registered test p < 0.001), but it wrongly splits 28% of single-flowcell studies and half its CONFOUNDED calls were false, so inferred batches stay experimental. [`study/results/v1.1/q3_test.json`](study/results/v1.1/q3_test.json)
 - [x] Tool ships the frozen Q3 model, and withholds inferred batches for runs outside its training range
-- [ ] Preprint, with a versioned release and Zenodo DOI (draft in progress)
+- [ ] Versioned release
 - [ ] Condition labels from BioSamples attributes
 - [ ] Batch-aware recommendations for archives and submitters
 

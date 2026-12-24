@@ -1,4 +1,4 @@
-"""README / preprint figures from the v1.1 main-study results (static SVG, no screenshots).
+"""README figures from the v1.1 main-study results (static SVG, no screenshots).
 
 Inputs are committed files only:
   study/results/v1.1/summary.json, study/results/v1.1/q3_test.json,
@@ -334,7 +334,7 @@ def heldout_heatmap(rep):
         text(
             24,
             h - 14,
-            f"Chosen because its score is the closest to the test-set median, not because it looks good. Source: study/examples/{rep['accession']}_heldout_report.json",
+            f"Chosen as the closest to the median among held-out studies with a condition label. Source: study/examples/{rep['accession']}_heldout_report.json",
             11,
             INK3,
         )

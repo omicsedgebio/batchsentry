@@ -3,7 +3,7 @@ Status: waiting for approval (GitHub repo/push)
 Started: 2026-12-22 · Last updated: 2026-12-22
 
 ## Goal
-Tool + study: is condition confounded with sequencing batch in public studies, and can stripped batch info be recovered from technical fingerprints? Publish: GitHub → Zenodo DOI → bioRxiv preprint → website → LinkedIn.
+Tool + study: is condition confounded with sequencing batch in public studies, and can stripped batch info be recovered from technical fingerprints?
 
 ## Done so far
 - 2026-12-22: Package scaffold (readnames, fastq, fingerprint, model, confounding, audit, ena, cli); 36 offline tests pass (`pytest -q`); ruff clean.
@@ -26,4 +26,4 @@ Owner approves creating omicsedgebio/batchsentry and pushing main; then freeze s
 All files in this repo.
 
 ## Blockers / open questions
-- GitHub repo creation, push, Actions, Zenodo: need owner approval.
+- GitHub repo creation, push, Actions: need owner approval.

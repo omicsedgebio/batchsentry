@@ -18,3 +18,7 @@ study/out/
 
 # browser edition
 web/node_modules/
+
+# Local documents
+paper/
+*.docx
