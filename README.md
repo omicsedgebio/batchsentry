@@ -180,7 +180,10 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 
 ## Citation
 
-A DOI will be added with the first release. Until then, cite the repository; metadata is in [`CITATION.cff`](CITATION.cff).
+- **Software, version 0.1.0:** Pathak P. BatchSentry. Zenodo, 2026. [doi:10.5281/zenodo.25610844](https://doi.org/10.5281/zenodo.25610844)
+- **Audit data, including run-level records (CC0):** Pathak P. BatchSentry RNA-seq audit v1.1. Zenodo, 2026. [doi:10.5281/zenodo.25610646](https://doi.org/10.5281/zenodo.25610646)
+
+Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## About
 

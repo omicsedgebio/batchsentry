@@ -2,7 +2,7 @@
 
 All notable changes to BatchSentry are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-24)
 
 First versioned release.
 
@@ -13,6 +13,7 @@ First versioned release.
 
 **The study**
 - Protocol with four dated amendments, pipeline and results for 1,000 bulk and 300 single-cell public RNA-seq studies (v1.1).
+- Run-level records archived at [doi:10.5281/zenodo.25610646](https://doi.org/10.5281/zenodo.25610646).
 - Test of the fingerprint model on 86 held-out studies.
 - Comparison with the Gemma database, and a check of read headers in studies counted as lacking flowcell identifiers.
 
