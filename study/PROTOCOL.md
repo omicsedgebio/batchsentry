@@ -1,6 +1,6 @@
 # Study protocol: sequencing-batch confounding in public RNA-seq, and recovery of stripped batch information
 
-Status: **FROZEN v1.0, 22 December 2026; Amendment 1 (v1.1), 23 December 2026; Amendment 2 (reporting), 24 December 2026.** Changes after this date go in the *Amendments* section below, dated, with a reason, and never overwrite the text above it. The frozen settings are in `study/main/config.py` and the condition rule in `src/batchsentry/conditions.py`; their SHA-256 hashes are listed at the end.
+Status: **FROZEN v1.0, 22 December 2026; Amendment 1 (v1.1), 23 December 2026; Amendment 2 (reporting), 24 December 2026; Amendment 3 (Q3 analysis details), 24 December 2026.** Changes after this date go in the *Amendments* section below, dated, with a reason, and never overwrite the text above it. The frozen settings are in `study/main/config.py` and the condition rule in `src/batchsentry/conditions.py`; their SHA-256 hashes are listed at the end.
 
 The pilot (`study/pilot_results.json`, 22 studies; see README) informed only the sample size, the feature choices and the single-cell stratum. Pilot studies are excluded from the main study.
 
@@ -91,3 +91,17 @@ As implemented in `batchsentry.confounding.assess` at the freeze commit: CONFOUN
 **Released results.** `study/results/v1.1/summary.json` and `study/results/v1.1/studies.tsv`, rebuilt from the shard artifacts of run 51420678803.
 
 **SHA-256 at Amendment 2:** `study/main/aggregate.py`: `16c51f63fe0a7eafc53ce59396a1233c2cfd02cfde33bc90f802696e51bb6189`. Other files as at Amendment 1.
+
+### Amendment 3 (Q3 analysis details), 24 December 2026, written before any Q3 model was fitted
+
+The Q3 section above leaves some details open. They are fixed here, before training, validation or test results exist. Code: `study/q3/prepare.py`, `study/q3/q3.py`.
+
+- **Data.** Bulk analysis-set studies of the v1.1 run that retain flowcells (481 studies). Within each, runs with both a fingerprint and a run-level flowcell (truth). Studies with at least 3 such runs are used (as in the pilot): 291 train, 101 validation, 86 test. Dataset: `study/results/v1.1/q3_runs.jsonl.gz` (summary statistics only, no reads).
+- **Split.** SHA-256 of the study accession modulo 100: < 60 train, < 80 validation, else test.
+- **Model.** The pilot's design, unchanged: L2 logistic regression on the 9 pair features of `batchsentry.model`, unweighted pairs, seed 20261224, plus the cycle-count cannot-link rule; average-linkage clustering of the pairwise probability matrix.
+- **Threshold.** Chosen on validation only: from 0.30 to 0.90 in steps of 0.05, the threshold with the highest median ARI over validation studies with ≥ 2 flowcells; ties go to the higher threshold (fewer splits). The false-split rate on validation is reported for every threshold.
+- **Order.** `q3.py develop` (train + validation; test studies are dropped on load) writes the frozen model `models/pair_model_q3.json` and `study/results/v1.1/q3_develop.json`; these are committed before `q3.py test` runs. `test` refuses to run twice.
+- **H3 comparator.** The baseline with the highest median ARI on the test multi-flowcell studies (the strongest of the four). Paired one-sided Wilcoxon signed-rank (SciPy default zero handling), α = 0.05. Also reported: median difference against the per-study best baseline (an oracle comparator, sensitivity only).
+- **Safety.** False-split rate on single-flowcell test studies; false-CONFOUNDED rate among single-flowcell test studies with a resolved condition; and the full table of verdicts with true versus inferred batches.
+- **Calibration.** Ten equal-width probability bins; expected calibration error.
+- If H3 fails, the inferred-batch feature stays labelled experimental, and the paper reports the negative result.
