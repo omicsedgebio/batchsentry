@@ -97,7 +97,7 @@ A pre-registered study ([`study/PROTOCOL.md`](study/PROTOCOL.md), v1.1) audited 
 
 **Checked against [Gemma](https://gemma.msl.ubc.ca) on shared studies.** All 164 flowcell labels compared were identical, and the two agreed on whether read headers were usable in 64 of 69 studies. They did not agree on confounding: Gemma flagged 8 of 34 studies that BatchSentry had not, mostly because of a factor BatchSentry had not tested. If your study has several factors, audit each one. Details: [comparison](study/results/v1.1/gemma_comparison.json), [plan](study/gemma/PLAN.md).
 
-**Whether a study can be checked at all depends on when it was released.** Only 46% of bulk studies keep flowcell IDs in their public read names, with a low of 26% for 2020–2022.
+**Whether a study can be checked at all depends on when it was released.** Only 46% of bulk studies keep flowcell IDs in their public read names, with a low of 26% for 2020–2022. Another 2% have a flowcell ID in an unusual format that BatchSentry does not read yet ([check](study/results/v1.1/header_check.json)).
 
 | | Bulk RNA-seq | Single-cell |
 |---|---|---|

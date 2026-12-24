@@ -1,0 +1,74 @@
+{
+ "non_retaining_studies": {
+  "counter only": 430,
+  "flowcell in another format": 26,
+  "name without flowcell": 50,
+  "not retrieved": 5
+ },
+ "published_rule": {
+  "k": 481,
+  "n": 992,
+  "p_w": 0.461,
+  "lo_w": 0.4183,
+  "hi_w": 0.5087,
+  "n_windows": 521
+ },
+ "with_other_formats": {
+  "k": 507,
+  "n": 992,
+  "p_w": 0.4783,
+  "lo_w": 0.4337,
+  "hi_w": 0.5226,
+  "n_windows": 521
+ },
+ "with_other_formats_and_not_retrieved": {
+  "k": 512,
+  "n": 992,
+  "p_w": 0.4825,
+  "lo_w": 0.4386,
+  "hi_w": 0.5265,
+  "n_windows": 521
+ },
+ "with_any_surviving_name": {
+  "k": 557,
+  "n": 992,
+  "p_w": 0.4957,
+  "lo_w": 0.4514,
+  "hi_w": 0.5405,
+  "n_windows": 521
+ },
+ "with_other_formats_by_year": {
+  "2014-2016": {
+   "k": 134,
+   "n": 228,
+   "p_w": 0.6305,
+   "lo_w": 0.516,
+   "hi_w": 0.7364,
+   "n_windows": 131
+  },
+  "2017-2019": {
+   "k": 122,
+   "n": 260,
+   "p_w": 0.4304,
+   "lo_w": 0.3614,
+   "hi_w": 0.5049,
+   "n_windows": 144
+  },
+  "2020-2022": {
+   "k": 95,
+   "n": 304,
+   "p_w": 0.2761,
+   "lo_w": 0.225,
+   "hi_w": 0.3314,
+   "n_windows": 148
+  },
+  "2023-2024": {
+   "k": 156,
+   "n": 196,
+   "p_w": 0.7511,
+   "lo_w": 0.6679,
+   "hi_w": 0.8389,
+   "n_windows": 96
+  }
+ }
+}
