@@ -145,6 +145,21 @@ def stratum_summary(recs: list[dict], target: int, stratum: str) -> tuple[dict, 
     return {"flow": flow, "q2_retention": q2, "q1_confounding": q1}, analysis
 
 
+def index_verdict(r: dict, level: str) -> str:
+    """Verdict shown in the public per-study index (Amendment 2).
+
+    A verdict is shown only for studies that pass the same filters as the Q1 counts; other
+    studies show why they could not be assessed, so the index never reports a verdict that
+    the outcomes do not use."""
+    if not r.get("n_fetched"):
+        return "NOT_EVALUABLE:no_reads"
+    if not r.get("retains_flowcell"):
+        return "NOT_EVALUABLE:no_flowcell"
+    if not r.get("condition_attribute"):
+        return "NOT_EVALUABLE:no_condition"
+    return (r.get(f"assessment_{level}") or {}).get("verdict") or "UNRESOLVED"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shards", type=Path, required=True, help="directory with shard-*.jsonl")
@@ -178,6 +193,7 @@ def main() -> None:
         "n_runs_with_flowcell",
         "retains_flowcell",
         "condition_attribute",
+        "q1_evaluable",
         "verdict_run",
         "verdict_lane",
         "n_batches",
@@ -201,8 +217,9 @@ def main() -> None:
                     r.get("n_runs_with_flowcell"),
                     r.get("retains_flowcell"),
                     r.get("condition_attribute"),
-                    ar.get("verdict"),
-                    (r.get("assessment_lane") or {}).get("verdict"),
+                    index_verdict(r, "run") in VERDICTS,
+                    index_verdict(r, "run"),
+                    index_verdict(r, "lane"),
                     len(ar.get("batches", [])),
                     ar.get("cramers_v"),
                 ]

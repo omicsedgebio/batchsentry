@@ -182,7 +182,8 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 - [x] v0.1: CLI, browser tool, pilot model, pilot evaluation
 - [x] Freeze the study protocol ([`study/PROTOCOL.md`](study/PROTOCOL.md) v1.0, 22 Dec 2026)
 - [x] Main study v1.0 run (23 Dec 2026). It drew its sample from too few release weeks, so the protocol was amended (v1.1: studies drawn from every week, 2014–2024)
-- [ ] Main study v1.1: about 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); in progress
+- [x] Main study v1.1: 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); results in [`study/results/v1.1/`](study/results/v1.1/)
+- [ ] Q3: can technical fingerprints recover sequencing batch when read names are stripped? (in progress)
 - [ ] Preprint, with a versioned release and Zenodo DOI
 - [ ] Condition labels from BioSamples attributes
 - [ ] Batch-aware recommendations for archives and submitters

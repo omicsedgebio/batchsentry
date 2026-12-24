@@ -1,6 +1,6 @@
 # Study protocol: sequencing-batch confounding in public RNA-seq, and recovery of stripped batch information
 
-Status: **FROZEN v1.0, 22 December 2026; Amendment 1 (v1.1), 23 December 2026.** Changes after this date go in the *Amendments* section below, dated, with a reason, and never overwrite the text above it. The frozen settings are in `study/main/config.py` and the condition rule in `src/batchsentry/conditions.py`; their SHA-256 hashes are listed at the end.
+Status: **FROZEN v1.0, 22 December 2026; Amendment 1 (v1.1), 23 December 2026; Amendment 2 (reporting), 24 December 2026.** Changes after this date go in the *Amendments* section below, dated, with a reason, and never overwrite the text above it. The frozen settings are in `study/main/config.py` and the condition rule in `src/batchsentry/conditions.py`; their SHA-256 hashes are listed at the end.
 
 The pilot (`study/pilot_results.json`, 22 studies; see README) informed only the sample size, the feature choices and the single-cell stratum. Pilot studies are excluded from the main study.
 
@@ -81,3 +81,13 @@ As implemented in `batchsentry.confounding.assess` at the freeze commit: CONFOUN
   - `study/main/frame.py`: `2169d0cf673218f54895692ca7575dcef44362fe453dc8c4aa037cc5fb47f281`
   - `study/main/aggregate.py`: `a6d4d30a1b662fafe2074bceb94caab43ce1214e23d412b8e1a8e14086b41fa8`
   - `src/batchsentry/conditions.py`, `confounding.py`, `readnames.py`: unchanged from v1.0 (hashes above).
+
+### Amendment 2 (reporting only), 24 December 2026: per-study index shows only verdicts the outcomes use
+
+**What happened.** In the v1.1 run (GitHub Actions run 51420678803), `studies.tsv` listed a verdict for 5 studies that do not retain flowcells (for example PRJNA532462: 2 of 8 runs with a flowcell, shown as CONFOUNDED). These studies were correctly excluded from every Q1 outcome; only the index was misleading.
+
+**Change.** The index now shows a verdict only for studies that pass the Q1 filters, and otherwise the reason: `NOT_EVALUABLE:no_reads` (ENA lists no FASTQ), `NOT_EVALUABLE:no_flowcell`, or `NOT_EVALUABLE:no_condition`. A `q1_evaluable` column is added. No outcome changes: `summary.json` rebuilt from the run's shard outputs with the amended script is identical to the one the run produced.
+
+**Released results.** `study/results/v1.1/summary.json` and `study/results/v1.1/studies.tsv`, rebuilt from the shard artifacts of run 51420678803.
+
+**SHA-256 at Amendment 2:** `study/main/aggregate.py`: `16c51f63fe0a7eafc53ce59396a1233c2cfd02cfde33bc90f802696e51bb6189`. Other files as at Amendment 1.

@@ -45,3 +45,13 @@ def test_weighted_equals_unweighted_with_equal_weights():
 def test_empty_pool_is_reported_not_crashed():
     r = aggregate.proportion([], lambda s: True, "t")
     assert r["n"] == 0 and r["p"] is None and r["p_w"] is None
+
+
+def test_index_shows_no_verdict_for_studies_outside_q1():
+    base = {"n_fetched": 8, "retains_flowcell": True, "condition_attribute": "tissue"}
+    conf = {"assessment_run": {"verdict": "CONFOUNDED"}, "assessment_lane": {"verdict": "BALANCED"}}
+    assert aggregate.index_verdict(base | conf, "run") == "CONFOUNDED"
+    assert aggregate.index_verdict(base | conf, "lane") == "BALANCED"
+    assert aggregate.index_verdict(base | conf | {"retains_flowcell": False}, "run") == "NOT_EVALUABLE:no_flowcell"
+    assert aggregate.index_verdict(base | conf | {"n_fetched": 0}, "run") == "NOT_EVALUABLE:no_reads"
+    assert aggregate.index_verdict(base | conf | {"condition_attribute": None}, "run") == "NOT_EVALUABLE:no_condition"
