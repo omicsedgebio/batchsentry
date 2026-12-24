@@ -2,4 +2,4 @@
 import { initBatchSentry } from './app';
 
 const root = document.querySelector<HTMLElement>('[data-sp]');
-if (root) initBatchSentry(root, { modelUrl: './pair_model_pilot.json' });
+if (root) initBatchSentry(root, { modelUrl: './pair_model.json' });

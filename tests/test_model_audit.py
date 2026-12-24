@@ -99,3 +99,34 @@ def test_cannot_link_only_for_untrimmed_runs():
 
     assert not cannot_link(a, replace(b, read_length_mode_fraction=0.6))  # trimmed: exempt
     assert not cannot_link(a, a)
+
+
+def test_bundled_model_is_the_frozen_q3_model_with_its_threshold():
+    import json
+    from importlib import resources
+    from pathlib import Path
+
+    bundled = json.loads((resources.files("batchsentry") / "data" / "pair_model.json").read_text())
+    frozen = json.loads((Path(__file__).parents[1] / "models" / "pair_model_q3.json").read_text())
+    domain = bundled["meta"].pop("domain")
+    assert bundled == frozen  # same weights and meta; only the training-range block is added
+    assert domain["max_out_fraction"] == 0.5 and len(domain["upper"]) == len(domain["features"])
+    m = PairModel.from_json(frozen)
+    assert m.meta["status"] == "q3-frozen" and m.threshold == 0.6
+
+
+def test_inference_is_withheld_outside_the_training_range():
+    from dataclasses import replace
+
+    from batchsentry.fastq import records_from_gzip_prefix
+    from batchsentry.fingerprint import compute_fingerprint
+    from batchsentry.model import DOMAIN_FEATURES, out_of_domain_fraction, within_domain
+
+    fp = compute_fingerprint(records_from_gzip_prefix(make_fastq(100, lambda i: f"a{i}", length=50)))
+    far = replace(fp, quality_profile=[q - 25 for q in fp.quality_profile])
+    m = PairModel(np.zeros(9), np.ones(9), np.zeros(9), 0.0, {"status": "t"})
+    assert out_of_domain_fraction(m, [fp, far], [None, None]) is None and within_domain(m, [fp, far], [None, None])
+    m.meta["domain"] = {"features": DOMAIN_FEATURES, "upper": [0.5] * 6, "max_out_fraction": 0.5}
+    assert within_domain(m, [fp, fp], [None, None])
+    assert out_of_domain_fraction(m, [fp, far], [None, None]) == 1.0
+    assert not within_domain(m, [fp, far], [None, None])

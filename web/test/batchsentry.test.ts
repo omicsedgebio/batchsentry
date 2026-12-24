@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   assess, batchKey, clusterRuns, computeFingerprint, conditionLabel, pairFeatures, pairwiseProbability,
-  parseFastqText, parseReadName, validateModel, type Fingerprint, type PairModel,
+  outOfDomainFraction, parseFastqText, parseReadName, validateModel, withinDomain, type Fingerprint, type PairModel,
 } from '../src/batchsentry.ts';
 
 const golden = JSON.parse(fs.readFileSync('test/golden.json', 'utf8'));
@@ -64,4 +64,15 @@ test('condition labels: regex group, non-match is unknown', () => {
   assert.equal(conditionLabel('treated rep1', '^(\\w+) rep'), 'treated');
   assert.equal(conditionLabel('normal 1', '^(tumou?r)'), null);
   assert.equal(conditionLabel('  ', null), null);
+});
+
+test('training-range guard matches the bundled model on the PRJEB2445 example', () => {
+  const model = validateModel(JSON.parse(fs.readFileSync('../docs/pair_model.json', 'utf8')) as PairModel);
+  const rep = JSON.parse(fs.readFileSync('../study/examples/PRJEB2445_layout_report.json', 'utf8'));
+  const runs = rep.runs.filter((r: { fingerprint: Fingerprint | null }) => r.fingerprint);
+  const fps = runs.map((r: { fingerprint: Fingerprint }) => r.fingerprint);
+  const inst = runs.map((r: { instrument_model: string | null }) => r.instrument_model ?? null);
+  close(outOfDomainFraction(model, fps, inst)!, rep.out_of_domain_fraction, 1e-9);
+  assert.equal(withinDomain(model, fps, inst), false);
+  assert.equal(withinDomain(model, [fps[0], fps[0]], [inst[0], inst[0]]), true);
 });

@@ -188,6 +188,27 @@ export function cannotLink(a: Fingerprint, b: Fingerprint): boolean {
   return a.read_length_mode !== b.read_length_mode && a.read_length_mode_fraction >= UNTRIMMED_FRACTION && b.read_length_mode_fraction >= UNTRIMMED_FRACTION;
 }
 
+interface Domain { features: string[]; upper: number[]; max_out_fraction: number }
+
+/** Fraction of run pairs with any continuous feature above the model's training range (null: no check). */
+export function outOfDomainFraction(m: PairModel, fps: Fingerprint[], models: (string | null)[]): number | null {
+  const dom = m.meta?.domain as Domain | undefined;
+  if (!dom || fps.length < 2) return null;
+  const cols = dom.features.map((f) => PAIR_FEATURES.indexOf(f));
+  let n = 0, out = 0;
+  for (let i = 0; i < fps.length; i++) for (let j = i + 1; j < fps.length; j++) {
+    const f = pairFeatures(fps[i], fps[j], models[i], models[j]);
+    n++;
+    if (cols.some((c, k) => f[c] > dom.upper[k])) out++;
+  }
+  return out / n;
+}
+
+export function withinDomain(m: PairModel, fps: Fingerprint[], models: (string | null)[]): boolean {
+  const frac = outOfDomainFraction(m, fps, models);
+  return frac === null || frac <= (m.meta.domain as Domain).max_out_fraction;
+}
+
 export function pairwiseProbability(m: PairModel, fps: Fingerprint[], models: (string | null)[]): number[][] {
   const n = fps.length;
   const P: number[][] = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));

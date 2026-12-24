@@ -80,7 +80,7 @@
           <ul class="rule-list">
             <li>Not batch correction and not a study quality score.</li>
             <li>Sequencing batch only: library-prep or extraction batches can still confound a design that passes.</li>
-            <li>The fingerprint model is a pilot (22 studies) and is not validated. Inferred results are leads to check, not findings.</li>
+            <li>The fingerprint model was trained on 291 public studies and tested once on 86 held-out studies. It beats simple baselines, but it wrongly split 28% of single-flowcell studies and half its CONFOUNDED calls were false. Inferred results are leads to check, not findings.</li>
             <li>Everything runs in your browser. Data is read directly from ENA; nothing is sent anywhere else.</li>
           </ul>
         </div>

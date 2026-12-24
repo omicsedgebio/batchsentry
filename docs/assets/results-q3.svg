@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 666" width="780" height="666" role="img" aria-labelledby="t d">
+<title id="t">Held-out test: batch recovery from fingerprints, per study</title>
+<desc id="d">Adjusted Rand index between inferred and true flowcells for 28 held-out studies with more than one flowcell.</desc>
+<rect width="780" height="666" fill="#f7f6f1" rx="10"/>
+<text x="24.0" y="32.0" text-anchor="start" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0f1b2d">Recovering hidden flowcells on 28 held-out studies (scored once)</text>
+<circle cx="150" cy="54" r="6" fill="#33568f"/><text x="162.0" y="58.0" text-anchor="start" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#33415a">fingerprint model</text>
+<circle cx="300" cy="54" r="6" fill="#a9a496"/><text x="312.0" y="58.0" text-anchor="start" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#33415a">best of 4 simple baselines, chosen per study</text>
+<line x1="150.0" y1="72" x2="150.0" y2="582" stroke="#d9d5c8"/>
+<text x="150.0" y="598.0" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" fill="#56607a">0</text>
+<line x1="297.5" y1="72" x2="297.5" y2="582" stroke="#d9d5c8"/>
+<text x="297.5" y="598.0" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" fill="#56607a">0.25</text>
+<line x1="445.0" y1="72" x2="445.0" y2="582" stroke="#d9d5c8"/>
+<text x="445.0" y="598.0" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" fill="#56607a">0.5</text>
+<line x1="592.5" y1="72" x2="592.5" y2="582" stroke="#d9d5c8"/>
+<text x="592.5" y="598.0" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" fill="#56607a">0.75</text>
+<line x1="740.0" y1="72" x2="740.0" y2="582" stroke="#d9d5c8"/>
+<text x="740.0" y="598.0" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" fill="#56607a">1</text>
+<text x="138.0" y="91.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJEB22234</text>
+<line x1="150.0" y1="87.0" x2="740.0" y2="87.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="150.0" cy="87.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="740.0" cy="87.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="109.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJEB45026</text>
+<circle cx="740.0" cy="105.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="740.0" cy="105.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="127.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA324737</text>
+<line x1="415.5" y1="123.0" x2="740.0" y2="123.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="415.5" cy="123.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="740.0" cy="123.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="145.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA354380</text>
+<line x1="150.0" y1="141.0" x2="740.0" y2="141.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="150.0" cy="141.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="740.0" cy="141.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="163.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA764586</text>
+<circle cx="740.0" cy="159.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="740.0" cy="159.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="181.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJEB30358</text>
+<line x1="150.0" y1="177.0" x2="648.6" y2="177.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="150.0" cy="177.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="648.6" cy="177.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="199.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA904775</text>
+<line x1="150.0" y1="195.0" x2="628.4" y2="195.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="150.0" cy="195.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="628.4" cy="195.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="217.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA326784</text>
+<line x1="150.0" y1="213.0" x2="610.7" y2="213.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="150.0" cy="213.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="610.7" cy="213.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="235.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJEB7132</text>
+<line x1="512.6" y1="231.0" x2="540.1" y2="231.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="512.6" cy="231.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="540.1" cy="231.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="253.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA232306</text>
+<line x1="167.3" y1="249.0" x2="510.1" y2="249.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="167.3" cy="249.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="510.1" cy="249.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="271.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA748410</text>
+<line x1="311.7" y1="267.0" x2="498.3" y2="267.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="311.7" cy="267.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="498.3" cy="267.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="289.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA391262</text>
+<line x1="429.0" y1="285.0" x2="495.1" y2="285.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="429.0" cy="285.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="495.1" cy="285.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="307.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA292033</text>
+<line x1="459.7" y1="303.0" x2="740.0" y2="303.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="740.0" cy="303.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="459.7" cy="303.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="325.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA271499</text>
+<line x1="441.3" y1="321.0" x2="461.0" y2="321.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="461.0" cy="321.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="441.3" cy="321.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="343.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA353315</text>
+<line x1="381.5" y1="339.0" x2="652.3" y2="339.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="652.3" cy="339.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="381.5" cy="339.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="361.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA282365</text>
+<line x1="150.0" y1="357.0" x2="360.4" y2="357.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="150.0" cy="357.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="360.4" cy="357.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="379.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJEB15540</text>
+<line x1="196.0" y1="375.0" x2="299.3" y2="375.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="196.0" cy="375.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="299.3" cy="375.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="397.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA880552</text>
+<circle cx="281.5" cy="393.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="281.5" cy="393.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="415.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA767052</text>
+<circle cx="214.3" cy="411.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="218.2" cy="411.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="433.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA327395</text>
+<line x1="150.0" y1="429.0" x2="188.1" y2="429.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="150.0" cy="429.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="188.1" cy="429.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="451.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJEB6636</text>
+<circle cx="150.0" cy="447.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="150.0" cy="447.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="469.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA1018106</text>
+<circle cx="150.0" cy="465.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="150.0" cy="465.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="487.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA1145279</text>
+<circle cx="150.0" cy="483.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="150.0" cy="483.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="505.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA1162821</text>
+<circle cx="150.0" cy="501.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="150.0" cy="501.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="523.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA416920</text>
+<circle cx="150.0" cy="519.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="150.0" cy="519.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="541.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA601762</text>
+<circle cx="150.0" cy="537.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="150.0" cy="537.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="559.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJNA770624</text>
+<circle cx="150.0" cy="555.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="150.0" cy="555.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="138.0" y="577.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="400" fill="#33415a">PRJEB9375</text>
+<line x1="150.0" y1="573.0" x2="150.0" y2="573.0" stroke="#d9d5c8" stroke-width="2"/>
+<circle cx="150.0" cy="573.0" r="5" fill="#a9a496" stroke="#f7f6f1" stroke-width="2"/>
+<circle cx="150.0" cy="573.0" r="5" fill="#33568f" stroke="#f7f6f1" stroke-width="2"/>
+<text x="445.0" y="618.0" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#33415a">Adjusted Rand index vs true flowcells (1 = perfect, 0 = chance)</text>
+<text x="24.0" y="638.0" text-anchor="start" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" fill="#56607a">Median: model 0.44; every fixed baseline 0.00 (one-sided Wilcoxon p = 3.9e-05). Against the per-study best baseline the gain is small.</text>
+<text x="24.0" y="654.0" text-anchor="start" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" fill="#56607a">Safety: 16/58 single-flowcell studies were wrongly split. Inferred batches are leads to check, not findings.</text>
+</svg>

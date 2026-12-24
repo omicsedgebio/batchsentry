@@ -18,7 +18,7 @@ from . import __version__
 from .confounding import assess
 from .fastq import records_from_gzip_prefix
 from .fingerprint import compute_fingerprint
-from .model import PairModel, cluster_runs, pairwise_probability
+from .model import PairModel, cluster_runs, out_of_domain_fraction, pairwise_probability, within_domain
 from .readnames import parse_read_name
 
 CONDITION_FIELDS = ["sample_title", "sample_alias", "experiment_title"]
@@ -109,9 +109,16 @@ def audit_runs(
             models_.append(row.get("instrument_model") or None)
 
     inferred_report = None
-    if model is not None and len(fps) >= 2:
+    withheld = None
+    if model is not None and len(fps) >= 2 and not within_domain(model, fps, models_):
+        frac = out_of_domain_fraction(model, fps, models_)
+        withheld = (
+            f"{frac:.0%} of run pairs lie outside the range of the studies the model was trained on; "
+            "inferred batches are withheld rather than guessed"
+        )
+    elif model is not None and len(fps) >= 2:
         P = pairwise_probability(model, fps, models_)
-        labels = cluster_runs(P)
+        labels = cluster_runs(P, model.threshold)
         for i, lab in zip(idx_fp, labels):
             runs[i]["inferred_batch"] = f"inferred:{lab + 1}"
         inferred_report = assess([(r["condition"], r["inferred_batch"]) for r in runs]).to_dict()
@@ -128,6 +135,7 @@ def audit_runs(
         "observed": observed_report,
         "inferred": inferred_report,
         "inferred_status": None if model is None else model.meta.get("status", "unknown"),
+        "inferred_withheld": withheld,
         "runs": runs,
     }
 

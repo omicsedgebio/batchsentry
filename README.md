@@ -17,7 +17,7 @@
   <a href="https://omicsedgebio.github.io/batchsentry/"><strong>▶ Try it in your browser</strong></a> ·
   <a href="#quick-start-command-line">Command line</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="#how-well-does-it-work">Pilot results</a>
+  <a href="#results">Results</a>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 
 **The problem.** A sequencing study compares groups, such as treated vs control or disease vs healthy. If every sample of one group was sequenced on one flowcell and every sample of the other group on another, the biological difference and the flowcell difference are the same thing. No batch-correction method can pull them apart. The study looks fine, and its conclusions may not be.
 
-**Why it goes unnoticed.** The information needed to check this usually exists: Illumina and MGI read names carry the flowcell ID. But almost nobody looks at it, and public archives often strip those names. In a pilot sample of public RNA-seq studies, only about a third still had them.
+**Why it goes unnoticed.** The information needed to check this usually exists: Illumina and MGI read names carry the flowcell ID. But almost nobody looks at it, and public copies often lose those names. In a pre-registered audit of 1,000 public bulk RNA-seq studies (2014–2024), only about half (46%) still had them.
 
 **What BatchSentry does.** Give it a public study accession. It finds which flowcell each run came from, using the read names when they survive and a technical-fingerprint model when they don't. It then tells you whether the study's conditions can be separated from sequencing batch.
 
@@ -38,48 +38,13 @@
 
 ## Try it
 
-### In your browser (no install)
+<p align="center"><img src="docs/assets/example-heldout-heatmap.svg" alt="Heatmap of 14 runs from PRJNA292033, a study the model never saw in training. Two dark blocks match the two true flowcells; the model still splits them into 4 batches." width="760" /></p>
 
-Open **[omicsedgebio.github.io/batchsentry](https://omicsedgebio.github.io/batchsentry/)**:
+PRJNA292033 compares eye and retina samples sequenced on two flowcells. It was held out from model training, and it is shown because its score is the closest to the median of all held-out studies, not because it looks good.
 
-1. Enter an ENA or SRA study accession (for example `PRJEB2445`), or click the example.
-2. Choose the metadata field that holds the condition. Optionally add a pattern, such as `^(\w+)_rep`, to strip replicate numbers.
-3. Click **Run the audit**.
-
-Everything runs in your browser. Run metadata and the first 64 KB of each FASTQ are read directly from the European Nucleotide Archive, and nothing is sent anywhere else.
-
-### Quick start (command line)
-
-```bash
-git clone https://github.com/omicsedgebio/batchsentry.git
-cd batchsentry
-python3.11 -m venv .venv
-.venv/bin/pip install -e '.[dev]'
-```
-
-See which metadata fields could hold the condition:
-
-```bash
-.venv/bin/batchsentry fields PRJEB2445
-```
-
-Run the audit and save the full JSON report:
-
-```bash
-.venv/bin/batchsentry audit PRJEB2445 --condition-field experiment_title --condition-regex '(paired end|sequencing:)' -o report.json
-```
-
-You can also bring your own labels: `--conditions labels.tsv`, a TSV with `run_accession` and `condition` columns.
-
-## Example: Illumina Body Map (PRJEB2445)
-
-<p align="center"><img src="docs/assets/example-prjeb2445-heatmap.svg" alt="Heatmap of 48 runs from PRJEB2445: three dark blocks that match the three run types (50 bp paired-end, 75 bp and 100 bp single-end), from technical fingerprints alone." width="760" /></p>
-
-This 2011 study mixes paired-end (2×50) and single-end (1×75, 1×100) runs. The audit uses library layout as the "condition" because the answer is known in advance: runs with different cycle counts cannot share a sequencing run.
-
-- **From read names: Unresolved.** The names use a pre-2011 Illumina format with no flowcell ID. All 48 runs read `HWI-BRUNOP16X_0001`, which looks like one run but cannot be. BatchSentry does not trust that suffix.
-- **From fingerprints: Confounded.** Paired-end and single-end runs never share an inferred batch, which is correct. In the heatmap, the three run types form three blocks, found from technical fingerprints alone.
-- **Honest caveat.** The model splits the runs into 15 batches, which is probably too many. Over-splitting is the main known weakness of the pilot model (see below).
+- **From read names: Balanced.** Both tissues appear on both flowcells, so tissue and flowcell can be separated.
+- **From fingerprints: Unbalanced.** With the names hidden, the model finds the two flowcells (the two dark blocks) but splits them into 4 batches, which makes the design look worse than it is. This is the model's main weakness, and why inferred results are labelled experimental.
+- **Outside its range, it says so.** For runs unlike anything it was trained on (for example a 2011 study with old-style quality strings, [`study/examples/PRJEB2445_layout_report.json`](study/examples/PRJEB2445_layout_report.json)), the tool withholds inferred batches instead of guessing.
 
 ## How it works
 
@@ -118,28 +83,49 @@ The model is intentionally small and interpretable. Its weights are plain number
 
 Every report shows two verdicts side by side: **observed** (from read names, factual) and **inferred** (from fingerprints, experimental).
 
-## How well does it work?
+## Results
 
-A pilot, kept small on purpose. 22 public RNA-seq studies (352 runs) whose read names keep flowcell IDs were used as the known answer: names were hidden from the model and it was tested one held-out study at a time.
+A pre-registered study ([`study/PROTOCOL.md`](study/PROTOCOL.md), v1.1) audited a random sample of public Illumina RNA-seq studies released 2014–2024: 1,000 bulk and 300 single-cell, drawn from every release week. It ran in GitHub Actions; results are in [`study/results/v1.1/`](study/results/v1.1/), with a verdict for every study in [`studies.tsv`](study/results/v1.1/studies.tsv).
 
-| Measure | Fingerprint model | Best simple baseline |
+<p align="center"><img src="docs/assets/results-q1.svg" alt="Dot and interval chart. Among studies sequenced on more than one flowcell, 26% of bulk and 38% of single-cell studies are confounded." width="760" /></p>
+
+**About 1 in 4 bulk studies sequenced on more than one flowcell put their experimental groups on separate flowcells** (26%, 95% interval 15–38%). For single-cell studies it is about 1 in 3 (38%, 23–54%). In those studies, a difference between groups cannot be told apart from a flowcell effect.
+
+<p align="center"><img src="docs/assets/results-q2-year.svg" alt="Line chart by release year: the share of bulk studies whose public read names keep the flowcell ID falls from 59% (2014–2016) to 26% (2020–2022), then rises to 74% (2023–2024)." width="760" /></p>
+
+**Whether a study can be checked at all depends on when it was released.** Only 46% of bulk studies keep flowcell IDs in their public read names, with a low of 26% for 2020–2022.
+
+| | Bulk RNA-seq | Single-cell |
 |---|---|---|
-| Studies that keep flowcell IDs in read names | 22 of 60 sampled (37%) | |
-| Telling same-run from different-run pairs (ROC AUC) | **0.84** | n/a |
-| Agreement with true flowcells, 11 multi-flowcell studies (median adjusted Rand index; 1 = perfect, 0 = chance) | **0.46** | 0.00 |
-| Studies recovered perfectly | 4 of 11 | 1 of 11 |
-| Single-flowcell studies wrongly split | 3 of 11 | n/a |
+| Studies audited | 1,000 | 300 |
+| Keep flowcell IDs in public read names | 46% | 81% (of studies with downloadable reads) |
+| Could be assessed (flowcell IDs and a usable condition) | 238 | 86 |
+| Confounded, among assessable studies | 12% | 24% |
+| Confounded, among studies with more than one flowcell | 26% | 38% |
 
-<p align="center"><img src="docs/assets/pilot-recovery.svg" alt="Dot plot: for 11 studies, agreement with true flowcells for the fingerprint model versus the best simple baseline. The model is at least as good in 10 of 11 studies." width="760" /></p>
+Percentages are weighted to the whole public archive; the counts in [`summary.json`](study/results/v1.1/summary.json) are unweighted.
 
-**In plain terms:** there is a real signal, but the model also splits some runs that belong together, which can raise false alarms. That's why inferred results are labelled experimental. A larger pre-registered study (about 1,000 studies, held-out test set, false-alarm rate as a headline metric) is planned in [`study/PROTOCOL.md`](study/PROTOCOL.md). Details are in [`study/pilot_results.json`](study/pilot_results.json).
+### Can stripped batches be recovered from the reads?
+
+<p align="center"><img src="docs/assets/results-q3.svg" alt="Dot plot for 28 held-out studies: agreement with true flowcells for the fingerprint model versus the best simple baseline. Median 0.44 for the model, 0 for each fixed baseline." width="760" /></p>
+
+Partly. The model was trained on 291 studies, tuned on 101, then scored once on 86 it had never seen ([`q3_test.json`](study/results/v1.1/q3_test.json)).
+
+| Measure (86 held-out studies) | Result |
+|---|---|
+| Telling same-flowcell from different-flowcell run pairs (ROC AUC) | 0.84 |
+| Agreement with true flowcells, 28 multi-flowcell studies (median adjusted Rand index; 1 = perfect, 0 = chance) | 0.44, vs 0.00 for every simple baseline (pre-registered test p < 0.001) |
+| Single-flowcell studies wrongly split | 16 of 58 (28%) |
+| Inferred CONFOUNDED verdicts that were correct | 3 of 6 |
+
+**In plain terms:** the technical fingerprint carries real batch information, but the model splits too readily, and half its CONFOUNDED calls were false alarms. Inferred batches are leads to check, not findings. An earlier pilot (22 studies, [`study/pilot_results.json`](study/pilot_results.json)) gave a similar picture.
 
 ## What it is not
 
 - **Not batch correction** and **not a study quality score.**
 - **Sequencing batch only.** Library-prep, extraction or processing batches can still confound a design that passes.
 - **A sample of each run.** The FASTQ head usually covers the first tile of the first lane. A run spread over several flowcells is summarised by one of them.
-- **Not validated.** The fingerprint model is a pilot. Use inferred results as leads to check, not findings.
+- **Inferred batches are not reliable on their own.** On held-out studies the model wrongly split 28% of single-flowcell studies. Use inferred results as leads to check, not findings. Runs outside the model's training range get no inferred result.
 - Not for clinical use.
 
 ## Nanopore data
@@ -155,9 +141,9 @@ In practice the archive usually removes them. In a check of 36 public nanopore s
 | `src/batchsentry/` | Python package: read names, FASTQ heads, fingerprints, pair model, design check, ENA client, CLI |
 | `web/` | Browser edition (TypeScript), parity-tested against the Python package |
 | `docs/` | The live tool served by GitHub Pages, plus README figures |
-| `study/` | Pilot scripts and results; the main-study protocol (v1.1) and pipeline |
-| `models/` | Model files (pilot) |
-| `scripts/` | Parity fixture and figure generators |
+| `study/` | Protocol, main-study pipeline, Q3 analysis, results and examples |
+| `models/` | Model files: the frozen Q3 model (shipped with the tool) and the earlier pilot |
+| `scripts/` | Parity fixture, figure generators, example re-scoring |
 | `paper/` | Manuscript outline |
 
 ## Development
@@ -184,7 +170,8 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 - [x] Main study v1.0 run (23 Dec 2026). It drew its sample from too few release weeks, so the protocol was amended (v1.1: studies drawn from every week, 2014–2024)
 - [x] Main study v1.1: 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); results in [`study/results/v1.1/`](study/results/v1.1/)
 - [x] Q3: can technical fingerprints recover sequencing batch when read names are stripped? Partly: on 86 held-out studies the model beats every simple baseline (median ARI 0.44 vs 0; pre-registered test p < 0.001), but it wrongly splits 28% of single-flowcell studies and half its CONFOUNDED calls were false, so inferred batches stay experimental. [`study/results/v1.1/q3_test.json`](study/results/v1.1/q3_test.json)
-- [ ] Preprint, with a versioned release and Zenodo DOI
+- [x] Tool ships the frozen Q3 model, and withholds inferred batches for runs outside its training range
+- [ ] Preprint, with a versioned release and Zenodo DOI (draft in progress)
 - [ ] Condition labels from BioSamples attributes
 - [ ] Batch-aware recommendations for archives and submitters
 

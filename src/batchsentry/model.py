@@ -34,6 +34,17 @@ PAIR_FEATURES = [
 ]
 
 
+# Continuous pair features used by the training-range check (binary ones have no range).
+DOMAIN_FEATURES = [
+    "quality_profile_dist",
+    "low_quality_profile_dist",
+    "n_profile_dist",
+    "composition_dist",
+    "distinct_quality_diff",
+    "poly_g_diff",
+]
+
+
 def _mean_abs_diff(a: list[float], b: list[float]) -> float:
     x, y = np.asarray(a, float), np.asarray(b, float)
     ok = ~(np.isnan(x) | np.isnan(y))
@@ -73,6 +84,11 @@ class PairModel:
     coef: np.ndarray
     intercept: float
     meta: dict
+
+    @property
+    def threshold(self) -> float:
+        """Merge threshold for clustering, frozen with the model (Q3: chosen on validation studies)."""
+        return float(self.meta.get("threshold", 0.5))
 
     def predict_proba(self, features: np.ndarray) -> np.ndarray:
         z = ((np.atleast_2d(features) - self.mean) / self.scale) @ self.coef + self.intercept
@@ -160,6 +176,31 @@ def cannot_link(a: Fingerprint, b: Fingerprint) -> bool:
         and a.read_length_mode_fraction >= UNTRIMMED_FRACTION
         and b.read_length_mode_fraction >= UNTRIMMED_FRACTION
     )
+
+
+def out_of_domain_fraction(
+    model: PairModel, fps: list[Fingerprint], instrument_models: list[str | None]
+) -> float | None:
+    """Fraction of run pairs with any continuous feature above the model's training range.
+
+    None if the model carries no training-range block (then no check is made)."""
+    dom = model.meta.get("domain")
+    if not dom or len(fps) < 2:
+        return None
+    cols = [PAIR_FEATURES.index(f) for f in dom["features"]]
+    upper = np.asarray(dom["upper"], float)
+    n = out = 0
+    for i in range(len(fps)):
+        for j in range(i + 1, len(fps)):
+            f = np.asarray(pair_features(fps[i], fps[j], instrument_models[i], instrument_models[j]))[cols]
+            n += 1
+            out += bool((f > upper).any())
+    return out / n
+
+
+def within_domain(model: PairModel, fps: list[Fingerprint], instrument_models: list[str | None]) -> bool:
+    frac = out_of_domain_fraction(model, fps, instrument_models)
+    return frac is None or frac <= float(model.meta["domain"]["max_out_fraction"])
 
 
 def pairwise_probability(model: PairModel, fps: list[Fingerprint], instrument_models: list[str | None]) -> np.ndarray:

@@ -3,7 +3,7 @@
 // cross-origin requests); nothing is sent to OmicsEdge. All archive text is inserted
 // with textContent, never innerHTML, because it is external data.
 import {
-  assess, batchKey, clusterRuns, computeFingerprint, conditionLabel, pairwiseProbability, parseFastqText,
+  assess, batchKey, clusterRuns, computeFingerprint, outOfDomainFraction, withinDomain, conditionLabel, pairwiseProbability, parseFastqText,
   parseReadName, validateModel, type ConfoundingReport, type Fingerprint, type PairModel,
 } from './batchsentry';
 
@@ -204,7 +204,7 @@ function runsTable(runs: RunResult[]) {
 }
 
 export function initBatchSentry(root: HTMLElement, opts: { modelUrl?: string } = {}) {
-  const modelUrl = opts.modelUrl ?? '/data/batchsentry/pair_model_pilot.json';
+  const modelUrl = opts.modelUrl ?? '/data/batchsentry/pair_model.json';
   const form = $<HTMLFormElement>('[data-sp-load]', root);
   const input = $<HTMLInputElement>('#sp-accession', root);
   const msg = $<HTMLElement>('[data-sp-msg]', root);
@@ -285,12 +285,17 @@ export function initBatchSentry(root: HTMLElement, opts: { modelUrl?: string } =
     const withFp = results.filter((r) => r.fingerprint);
     let inferred: ConfoundingReport | null = null;
     let P: number[][] | null = null;
-    if (model && withFp.length >= 2) {
+    let withheld: string | null = null;
+    const fpsAll = withFp.map((r) => r.fingerprint!), instAll = withFp.map((r) => r.instrumentModel);
+    if (model && withFp.length >= 2 && !withinDomain(model, fpsAll, instAll)) {
+      const frac = outOfDomainFraction(model, fpsAll, instAll) ?? 0;
+      withheld = `${Math.round(frac * 100)}% of run pairs lie outside the range of the studies the model was trained on, so inferred batches are withheld rather than guessed.`;
+    } else if (model && withFp.length >= 2) {
       P = pairwiseProbability(model, withFp.map((r) => r.fingerprint!), withFp.map((r) => r.instrumentModel));
-      clusterRuns(P).forEach((c, k) => (withFp[k].inferred = `inferred:${c + 1}`));
+      clusterRuns(P, typeof model.meta?.threshold === 'number' ? model.meta.threshold : 0.5).forEach((c, k) => (withFp[k].inferred = `inferred:${c + 1}`));
       inferred = assess(results.map((r) => [r.condition, r.inferred]));
     }
-    lastReport = { tool: 'batchsentry-web', accession: input.value.trim(), head_bytes: HEAD_BYTES, condition_field: fieldSel.value, condition_regex: regex.value || null, model_status: model?.meta?.status ?? null, observed, inferred, runs: results };
+    lastReport = { tool: 'batchsentry-web', accession: input.value.trim(), head_bytes: HEAD_BYTES, condition_field: fieldSel.value, condition_regex: regex.value || null, model_status: model?.meta?.status ?? null, inferred_withheld: withheld, observed, inferred, runs: results };
 
     const nNames = results.filter((r) => r.observed).length;
     const dl = el('button', { type: 'button', class: 'btn btn--ghost' }, 'Download report (JSON)');
@@ -302,11 +307,11 @@ export function initBatchSentry(root: HTMLElement, opts: { modelUrl?: string } =
       el('h2', { tabindex: '-1', id: 'sp-results-h' }, `Audit of ${input.value.trim()}`),
       el('div', { class: 'sp-verdicts' },
         verdictCard('From read names', `Flowcell IDs found in ${nNames} of ${results.length} runs. Observed, not modelled.`, observed),
-        verdictCard('From technical fingerprints', 'Batches inferred by a pilot model. Experimental.', inferred,
-          model ? 'The pilot model is trained on a small sample of public studies and is not validated. Treat this as a lead to check, not a finding.' : 'The fingerprint model could not be loaded.')),
+        verdictCard('From technical fingerprints', 'Batches inferred from technical fingerprints. Experimental.', inferred,
+          withheld ? withheld : model ? 'On held-out public studies the model beat simple baselines, but it wrongly split 28% of single-flowcell studies and half its CONFOUNDED calls were false. Treat this as a lead to check, not a finding.' : 'The fingerprint model could not be loaded.')),
     );
     if (observed.batches.length >= 1 && Object.keys(observed.table).length) out.append(matrixFigure(observed, 'Runs per condition and flowcell, from read names. Each row is a condition and each column a flowcell; circle area is the number of runs. Coloured bars mark groups that share no flowcell.'));
-    if (inferred && inferred.batches.length >= 1) out.append(matrixFigure(inferred, 'Runs per condition and inferred batch, from technical fingerprints (pilot model).'));
+    if (inferred && inferred.batches.length >= 1) out.append(matrixFigure(inferred, 'Runs per condition and inferred batch, from technical fingerprints (experimental).'));
     if (P) out.append(heatmapFigure(P, withFp));
     out.append(runsTable(results), el('div', { class: 'btn-row' }, dl));
     say('Audit complete.');

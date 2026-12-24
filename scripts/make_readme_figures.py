@@ -230,5 +230,5 @@ def example_heatmap_figure() -> None:
 
 
 pilot_ari_figure()
-example_heatmap_figure()
+# example_heatmap_figure(): retired from the README (v1.1); PRJEB2445 is outside the Q3 model's range.
 print("wrote data figures")
