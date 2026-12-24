@@ -151,7 +151,7 @@ def q2_figure(s):
         o.append(
             text(
                 left + pw + 14,
-                y(last["p_w"]) + 4 + (10 if k else -6),
+                y(last["p_w"]) + 4,
                 f"{'bulk' if k == 0 else 'single-cell'} {pct(last['p_w'])}",
                 12,
                 INK2,
