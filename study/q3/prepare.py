@@ -33,7 +33,8 @@ def main() -> None:
     for p in sorted(a.shards.glob("shard-*.jsonl")):
         for line in p.open():
             r = json.loads(line)
-            if r.get("study") in keep:
+            # key on stratum too: a study can be drawn into both strata (erratum, PROTOCOL.md Amendment 4)
+            if r.get("stratum") == "bulk" and r.get("study") in keep:
                 recs[r["study"]] = r
     n_runs = 0
     with gzip.open(a.out, "wt") as out:

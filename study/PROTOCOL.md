@@ -1,6 +1,6 @@
 # Study protocol: sequencing-batch confounding in public RNA-seq, and recovery of stripped batch information
 
-Status: **FROZEN v1.0, 22 December 2026; Amendment 1 (v1.1), 23 December 2026; Amendment 2 (reporting), 24 December 2026; Amendment 3 (Q3 analysis details), 24 December 2026.** Changes after this date go in the *Amendments* section below, dated, with a reason, and never overwrite the text above it. The frozen settings are in `study/main/config.py` and the condition rule in `src/batchsentry/conditions.py`; their SHA-256 hashes are listed at the end.
+Status: **FROZEN v1.0, 22 December 2026; Amendment 1 (v1.1), 23 December 2026; Amendment 2 (reporting), 24 December 2026; Amendment 3 (Q3 analysis details), 24 December 2026; Amendment 4 (erratum), 24 December 2026.** Changes after this date go in the *Amendments* section below, dated, with a reason, and never overwrite the text above it. The frozen settings are in `study/main/config.py` and the condition rule in `src/batchsentry/conditions.py`; their SHA-256 hashes are listed at the end.
 
 The pilot (`study/pilot_results.json`, 22 studies; see README) informed only the sample size, the feature choices and the single-cell stratum. Pilot studies are excluded from the main study.
 
@@ -105,3 +105,11 @@ The Q3 section above leaves some details open. They are fixed here, before train
 - **Safety.** False-split rate on single-flowcell test studies; false-CONFOUNDED rate among single-flowcell test studies with a resolved condition; and the full table of verdicts with true versus inferred batches.
 - **Calibration.** Ten equal-width probability bins; expected calibration error.
 - If H3 fails, the inferred-batch feature stays labelled experimental, and the paper reports the negative result.
+
+### Amendment 4 (erratum), 24 December 2026: two training studies omitted from the Q3 dataset
+
+**What happened.** Eight studies were drawn into both the bulk and the single-cell strata (the strata are sampled independently, so this is allowed). `study/q3/prepare.py` kept one record per study accession, so for two bulk training studies (PRJNA762170, PRJNA1165770) the single-cell record, which has no fingerprints, replaced the bulk one. Both studies therefore had no runs in `q3_runs.jsonl.gz` and were left out of training: the model was trained on 291 studies instead of 293.
+
+**Effect.** Neither study is in the validation or test split, so the threshold choice and every reported Q3 test result are unaffected. Q1 and Q2 are unaffected (`aggregate.py` separates records by stratum).
+
+**Action.** `prepare.py` now keys records by stratum. The frozen model is **not** retrained, because it has already been tested; `q3_runs.jsonl.gz` is kept as the file the model was trained on, so `q3.py develop` still reproduces it.
