@@ -30,7 +30,7 @@
 
 **The problem.** A sequencing study compares groups, such as treated vs control or disease vs healthy. If every sample of one group was sequenced on one flowcell and every sample of the other group on another, the biological difference and the flowcell difference are the same thing. No batch-correction method can pull them apart. The study looks fine, and its conclusions may not be.
 
-**Why it goes unnoticed.** The information needed to check this usually exists: Illumina and MGI read names carry the flowcell ID. But almost nobody looks at it, and public copies often lose those names. In a pre-registered audit of 1,000 public bulk RNA-seq studies (2014–2024), only about half (46%) still had them.
+**Why it goes unnoticed.** The information needed to check this usually exists: Illumina and MGI read names carry the flowcell ID. But few public records report it, and public copies often lose those names. The curated [Gemma](https://gemma.msl.ubc.ca) database does check, and [found](https://doi.org/10.1093/database/baab006) that about a third of its datasets with batch information were confounded. In a pre-registered audit of 1,000 public bulk RNA-seq studies (2014–2024), only about half (46%) still had them.
 
 **What BatchSentry does.** Give it a public study accession. It finds which flowcell each run came from, using the read names when they survive and a technical-fingerprint model when they don't. It then tells you whether the study's conditions can be separated from sequencing batch.
 
