@@ -183,7 +183,7 @@ If you change the Python logic, regenerate the parity fixture (`npm run golden` 
 - [x] Freeze the study protocol ([`study/PROTOCOL.md`](study/PROTOCOL.md) v1.0, 22 Dec 2026)
 - [x] Main study v1.0 run (23 Dec 2026). It drew its sample from too few release weeks, so the protocol was amended (v1.1: studies drawn from every week, 2014–2024)
 - [x] Main study v1.1: 1,000 bulk and 300 single-cell public studies, run in GitHub Actions ([`main-study`](.github/workflows/main-study.yml)); results in [`study/results/v1.1/`](study/results/v1.1/)
-- [ ] Q3: can technical fingerprints recover sequencing batch when read names are stripped? (in progress)
+- [x] Q3: can technical fingerprints recover sequencing batch when read names are stripped? Partly: on 86 held-out studies the model beats every simple baseline (median ARI 0.44 vs 0; pre-registered test p < 0.001), but it wrongly splits 28% of single-flowcell studies and half its CONFOUNDED calls were false, so inferred batches stay experimental. [`study/results/v1.1/q3_test.json`](study/results/v1.1/q3_test.json)
 - [ ] Preprint, with a versioned release and Zenodo DOI
 - [ ] Condition labels from BioSamples attributes
 - [ ] Batch-aware recommendations for archives and submitters
