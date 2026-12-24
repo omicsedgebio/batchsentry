@@ -1,0 +1,152 @@
+{
+ "note": "Aggregate counts only; Gemma's per-dataset annotations are CC BY-NC. Retrieved 2026-12-24. Plan: study/gemma/PLAN.md",
+ "comparison": {
+  "matched_one_to_one": 79,
+  "excluded_split_series": 3,
+  "gemma_status": {
+   "UNINFORMATIVE_HEADERS_FAILURE": 23,
+   "SINGLE_BATCH_SUCCESS": 18,
+   "NO_BATCH_INFO": 10,
+   "NO_BATCH_EFFECT_SUCCESS": 10,
+   "BATCH_EFFECT_FAILURE": 6,
+   "SINGLETON_BATCHES_FAILURE": 6,
+   "BATCH_CORRECTED_SUCCESS": 6
+  },
+  "headers_informative": {
+   "n": 69,
+   "both": 41,
+   "ours_only": 0,
+   "gemma_only": 5,
+   "neither": 23,
+   "agreement": 0.9275,
+   "lo": 0.8413,
+   "hi": 0.9687,
+   "kappa": 0.845
+  },
+  "several_batches": {
+   "n": 34,
+   "both": 12,
+   "ours_only": 0,
+   "gemma_only": 5,
+   "neither": 17,
+   "agreement": 0.8529,
+   "lo": 0.6987,
+   "hi": 0.9355,
+   "kappa": 0.706
+  },
+  "confounded_strict": {
+   "n": 34,
+   "both": 0,
+   "ours_only": 0,
+   "gemma_only": 8,
+   "neither": 26,
+   "agreement": 0.7647,
+   "lo": 0.6,
+   "hi": 0.8756,
+   "kappa": 0.0
+  },
+  "confounded_or_unbalanced": {
+   "n": 34,
+   "both": 1,
+   "ours_only": 0,
+   "gemma_only": 7,
+   "neither": 26,
+   "agreement": 0.7941,
+   "lo": 0.632,
+   "hi": 0.8965,
+   "kappa": 0.179
+  }
+ },
+ "flowcell_labels_compared": {
+  "scope": "runs of the 12 studies inspected",
+  "identical": 164,
+  "compared": 164
+ },
+ "disagreements_on_batches": {
+  "n": 5,
+  "different batch definition (Gemma splits lanes of one flowcell)": 5
+ },
+ "disagreements_on_confounding": {
+  "n": 8,
+  "different factor": 5,
+  "different batch definition": 2,
+  "different rule for confounding": 1
+ },
+ "our_rule_on_gemma_factors_for_those_8": {
+  "confounded by flowcell": 2,
+  "confounded by lane only": 1,
+  "not confounded (partial imbalance or shared batch)": 5
+ },
+ "any_factor_exploratory": {
+  "bulk": {
+   "n_studies_with_one_factor": 165,
+   "assessable:chosen_factor": {
+    "k": 27,
+    "n": 238,
+    "p_w": 0.1184,
+    "lo_w": 0.065,
+    "hi_w": 0.1809,
+    "n_windows": 195
+   },
+   "assessable:any_factor": {
+    "k": 35,
+    "n": 238,
+    "p_w": 0.1616,
+    "lo_w": 0.0981,
+    "hi_w": 0.225,
+    "n_windows": 195
+   },
+   "multi_flowcell:chosen_factor": {
+    "k": 27,
+    "n": 98,
+    "p_w": 0.2562,
+    "lo_w": 0.1465,
+    "hi_w": 0.3783,
+    "n_windows": 93
+   },
+   "multi_flowcell:any_factor": {
+    "k": 35,
+    "n": 98,
+    "p_w": 0.3498,
+    "lo_w": 0.2277,
+    "hi_w": 0.4811,
+    "n_windows": 93
+   }
+  },
+  "single_cell": {
+   "n_studies_with_one_factor": 58,
+   "assessable:chosen_factor": {
+    "k": 21,
+    "n": 86,
+    "p_w": 0.2384,
+    "lo_w": 0.133,
+    "hi_w": 0.3423,
+    "n_windows": 74
+   },
+   "assessable:any_factor": {
+    "k": 26,
+    "n": 86,
+    "p_w": 0.28,
+    "lo_w": 0.1676,
+    "hi_w": 0.3966,
+    "n_windows": 74
+   },
+   "multi_flowcell:chosen_factor": {
+    "k": 21,
+    "n": 52,
+    "p_w": 0.3779,
+    "lo_w": 0.2346,
+    "hi_w": 0.5352,
+    "n_windows": 49
+   },
+   "multi_flowcell:any_factor": {
+    "k": 26,
+    "n": 52,
+    "p_w": 0.4439,
+    "lo_w": 0.2871,
+    "hi_w": 0.6112,
+    "n_windows": 49
+   }
+  }
+ }
+}

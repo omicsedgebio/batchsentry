@@ -93,6 +93,10 @@ A pre-registered study ([`study/PROTOCOL.md`](study/PROTOCOL.md), v1.1) audited 
 
 <p align="center"><img src="docs/assets/results-q2-year.svg" alt="Line chart by release year: the share of bulk studies whose public read names keep the flowcell ID falls from 59% (2014–2016) to 26% (2020–2022), then rises to 74% (2023–2024)." width="760" /></p>
 
+**These rates are on the low side, because the audit tests one factor per study.** When every recorded factor is tested, at least one is confounded in 35% (23–48%) of bulk and 44% (29–61%) of single-cell studies with more than one flowcell. This is an exploratory result.
+
+**Checked against [Gemma](https://gemma.msl.ubc.ca) on shared studies.** All 164 flowcell labels compared were identical, and the two agreed on whether read headers were usable in 64 of 69 studies. They did not agree on confounding: Gemma flagged 8 of 34 studies that BatchSentry had not, mostly because of a factor BatchSentry had not tested. If your study has several factors, audit each one. Details: [comparison](study/results/v1.1/gemma_comparison.json), [plan](study/gemma/PLAN.md).
+
 **Whether a study can be checked at all depends on when it was released.** Only 46% of bulk studies keep flowcell IDs in their public read names, with a low of 26% for 2020–2022.
 
 | | Bulk RNA-seq | Single-cell |
